@@ -1,0 +1,1013 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LEMBAR Bookstore API",
+    "version": "1.0.0",
+    "description": "REST API contract for the LEMBAR fiction bookstore web and mobile clients. All API routes use JSON and the /api prefix."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local development"
+    }
+  ],
+  "tags": [
+    { "name": "Health" },
+    { "name": "Authentication" },
+    { "name": "Books" },
+    { "name": "Genres" },
+    { "name": "Favorites" },
+    { "name": "Cart" },
+    { "name": "Checkout" },
+    { "name": "Orders" },
+    { "name": "Merchandise" }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Health"],
+        "summary": "Check API liveness",
+        "responses": {
+          "200": {
+            "description": "API is running",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthResponse" },
+                "example": {
+                  "success": true,
+                  "message": "API LEMBAR aktif.",
+                  "data": { "status": "ok" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Register a reader account",
+        "description": "Always creates role user. A role supplied by the client is rejected.",
+        "requestBody": { "$ref": "#/components/requestBodies/Register" },
+        "responses": {
+          "201": {
+            "description": "Account created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RegisterResponse" }
+              }
+            }
+          },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Log in",
+        "requestBody": { "$ref": "#/components/requestBodies/Login" },
+        "responses": {
+          "200": {
+            "description": "JWT and account returned",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/LoginResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "422": { "$ref": "#/components/responses/ValidationError" },
+          "429": { "$ref": "#/components/responses/RateLimited" }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": ["Authentication"],
+        "summary": "Log out",
+        "description": "Stateless logout: the client must discard its JWT.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Logout acknowledged",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/NullDataResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": ["Authentication"],
+        "summary": "Get current profile",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Current account",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      },
+      "put": {
+        "tags": ["Authentication"],
+        "summary": "Update current profile",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/ProfileUpdate" },
+        "responses": {
+          "200": {
+            "description": "Updated profile",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/books": {
+      "get": {
+        "tags": ["Books"],
+        "summary": "List, search, filter, and sort books",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Search title or author" },
+          { "name": "genre", "in": "query", "schema": { "type": "integer", "minimum": 1 }, "description": "Genre ID" },
+          { "name": "category", "in": "query", "schema": { "type": "string", "enum": ["novel", "komik"] } },
+          { "name": "sort", "in": "query", "schema": { "type": "string", "enum": ["newest", "oldest", "price_asc", "price_desc", "title_asc"], "default": "newest" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated books",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BookListResponse" }
+              }
+            }
+          },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      },
+      "post": {
+        "tags": ["Books"],
+        "summary": "Create a book (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/Book" },
+        "responses": {
+          "201": {
+            "description": "Book created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BookResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/books/{id}": {
+      "parameters": [
+        { "$ref": "#/components/parameters/Id" }
+      ],
+      "get": {
+        "tags": ["Books"],
+        "summary": "Get book details",
+        "responses": {
+          "200": {
+            "description": "Book detail",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BookResponse" }
+              }
+            }
+          },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      },
+      "put": {
+        "tags": ["Books"],
+        "summary": "Replace a book (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/Book" },
+        "responses": {
+          "200": {
+            "description": "Book updated",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BookResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      },
+      "delete": {
+        "tags": ["Books"],
+        "summary": "Delete a book (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Book deleted",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/IdResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+    "/api/genres": {
+      "get": {
+        "tags": ["Genres"],
+        "summary": "List genres",
+        "responses": {
+          "200": {
+            "description": "Available genres",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/GenreListResponse" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Genres"],
+        "summary": "Create a genre (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/Genre" },
+        "responses": {
+          "201": {
+            "description": "Genre created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/GenreResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/favorites": {
+      "get": {
+        "tags": ["Favorites"],
+        "summary": "List current user's favorites",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Favorite books",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BookListEnvelope" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      },
+      "post": {
+        "tags": ["Favorites"],
+        "summary": "Add a book to favorites",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/Favorite" },
+        "responses": {
+          "201": {
+            "description": "Favorite created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FavoriteResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/favorites/{bookId}": {
+      "parameters": [
+        { "$ref": "#/components/parameters/BookId" }
+      ],
+      "delete": {
+        "tags": ["Favorites"],
+        "summary": "Remove a book from favorites",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Favorite removed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BookIdResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/cart": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "Get current user's cart and totals",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Cart with merchandise eligibility",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CartResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      },
+      "post": {
+        "tags": ["Cart"],
+        "summary": "Add a book to the cart; repeated books increase quantity",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/CartItem" },
+        "responses": {
+          "201": {
+            "description": "Cart item added or quantity increased",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CartItemMutationResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/cart/{itemId}": {
+      "parameters": [
+        { "$ref": "#/components/parameters/ItemId" }
+      ],
+      "patch": {
+        "tags": ["Cart"],
+        "summary": "Set cart item quantity",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/Quantity" },
+        "responses": {
+          "200": {
+            "description": "Quantity updated",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CartItemMutationResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      },
+      "delete": {
+        "tags": ["Cart"],
+        "summary": "Remove an item from the cart",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Cart item removed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ItemIdResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/checkout": {
+      "post": {
+        "tags": ["Checkout"],
+        "summary": "Place a simulated order from the current cart",
+        "description": "Atomically checks book stock, stores order snapshots, decrements inventory, awards at most one eligible in-stock merchandise item, and empties the cart. Empty cart returns 400; insufficient book stock returns 409 and rolls back all changes. If the highest eligible merchandise is out of stock, the order completes without a gift.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "201": {
+            "description": "Order created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CheckoutResponse" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/api/orders": {
+      "get": {
+        "tags": ["Orders"],
+        "summary": "List current user's order history",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated order history",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OrderListResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/orders/{id}": {
+      "parameters": [
+        { "$ref": "#/components/parameters/Id" }
+      ],
+      "get": {
+        "tags": ["Orders"],
+        "summary": "Get an order owned by the current user",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Order snapshot and items",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OrderDetailResponse" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/api/merch-rules": {
+      "get": {
+        "tags": ["Merchandise"],
+        "summary": "List merchandise thresholds and available stock",
+        "responses": {
+          "200": {
+            "description": "Merchandise rules",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/MerchandiseRuleListResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Use the token returned by POST /api/auth/login."
+      }
+    },
+    "parameters": {
+      "Id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "integer", "minimum": 1 }
+      },
+      "BookId": {
+        "name": "bookId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "integer", "minimum": 1 }
+      },
+      "ItemId": {
+        "name": "itemId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "requestBodies": {
+      "Register": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/RegisterRequest" },
+            "example": { "name": "Ayu", "email": "ayu@example.com", "password": "rahasia123" }
+          }
+        }
+      },
+      "Login": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/LoginRequest" },
+            "example": { "email": "ayu@example.com", "password": "rahasia123" }
+          }
+        }
+      },
+      "ProfileUpdate": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ProfileUpdateRequest" },
+            "example": { "name": "Ayu Putri", "email": "ayu@example.com" }
+          }
+        }
+      },
+      "Book": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/BookWriteRequest" },
+            "example": {
+              "title": "Judul Buku",
+              "author": "Nama Penulis",
+              "genre_id": 1,
+              "category": "novel",
+              "synopsis": "Sinopsis buku.",
+              "price": 75000,
+              "stock": 10,
+              "cover_url": "https://example.com/cover.jpg"
+            }
+          }
+        }
+      },
+      "Genre": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/GenreWriteRequest" },
+            "example": { "name": "Adventure" }
+          }
+        }
+      },
+      "Favorite": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/FavoriteWriteRequest" },
+            "example": { "book_id": 1 }
+          }
+        }
+      },
+      "CartItem": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/CartItemWriteRequest" },
+            "example": { "book_id": 1, "quantity": 1 }
+          }
+        }
+      },
+      "Quantity": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/QuantityWriteRequest" },
+            "example": { "quantity": 2 }
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid request or empty cart",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+      },
+      "Unauthorized": {
+        "description": "Missing, invalid, or expired token",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+      },
+      "Forbidden": {
+        "description": "Authenticated account lacks the required role",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+      },
+      "NotFound": {
+        "description": "Requested resource not found or not owned by the current user",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+      },
+      "Conflict": {
+        "description": "Duplicate resource or insufficient book stock",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+      },
+      "ValidationError": {
+        "description": "Request field validation failed",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+      },
+      "RateLimited": {
+        "description": "Too many authentication attempts",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+      }
+    },
+    "schemas": {
+      "SuccessEnvelope": {
+        "type": "object",
+        "required": ["success", "message", "data"],
+        "properties": {
+          "success": { "const": true },
+          "message": { "type": "string" },
+          "data": {}
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["success", "message", "errors"],
+        "properties": {
+          "success": { "const": false },
+          "message": { "type": "string" },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["field", "message"],
+              "properties": {
+                "field": { "type": "string" },
+                "message": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "HealthResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "object", "properties": { "status": { "const": "ok" } } } } }
+        ]
+      },
+      "User": {
+        "type": "object",
+        "required": ["id", "name", "email", "role"],
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "role": { "type": "string", "enum": ["user", "admin"] }
+        }
+      },
+      "Genre": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Book": {
+        "type": "object",
+        "required": ["id", "title", "author", "category", "genre_id", "genre", "synopsis", "price", "stock", "cover_url"],
+        "properties": {
+          "id": { "type": "integer" },
+          "title": { "type": "string" },
+          "author": { "type": "string" },
+          "category": { "type": "string", "enum": ["novel", "komik"] },
+          "genre_id": { "type": "integer" },
+          "genre": { "type": "string" },
+          "synopsis": { "type": "string" },
+          "price": { "type": "string", "description": "MySQL DECIMAL is serialized as a decimal string." },
+          "stock": { "type": "integer" },
+          "cover_url": { "type": ["string", "null"], "format": "uri" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Pagination": {
+        "type": "object",
+        "required": ["page", "limit", "total", "total_page"],
+        "properties": {
+          "page": { "type": "integer" },
+          "limit": { "type": "integer" },
+          "total": { "type": "integer" },
+          "total_page": { "type": "integer" }
+        }
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "email", "password"],
+        "properties": {
+          "name": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "password": { "type": "string", "format": "password" }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["email", "password"],
+        "properties": {
+          "email": { "type": "string", "format": "email" },
+          "password": { "type": "string", "format": "password" }
+        }
+      },
+      "ProfileUpdateRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "email"],
+        "properties": {
+          "name": { "type": "string" },
+          "email": { "type": "string", "format": "email" }
+        }
+      },
+      "BookWriteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "author", "genre_id", "synopsis", "price", "stock"],
+        "properties": {
+          "title": { "type": "string" },
+          "author": { "type": "string" },
+          "genre_id": { "type": "integer", "minimum": 1 },
+          "category": { "type": "string", "enum": ["novel", "komik"], "default": "novel" },
+          "synopsis": { "type": "string" },
+          "price": { "type": "number", "exclusiveMinimum": 0 },
+          "stock": { "type": "integer", "minimum": 0 },
+          "cover_url": { "type": ["string", "null"], "format": "uri" }
+        }
+      },
+      "GenreWriteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": { "name": { "type": "string" } }
+      },
+      "FavoriteWriteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["book_id"],
+        "properties": { "book_id": { "type": "integer", "minimum": 1 } }
+      },
+      "CartItemWriteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["book_id"],
+        "properties": {
+          "book_id": { "type": "integer", "minimum": 1 },
+          "quantity": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 1 }
+        }
+      },
+      "QuantityWriteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["quantity"],
+        "properties": { "quantity": { "type": "integer", "minimum": 1, "maximum": 1000 } }
+      },
+      "RegisterResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/User" } } }
+        ]
+      },
+      "LoginResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": ["token", "user"],
+                "properties": {
+                  "token": { "type": "string" },
+                  "user": { "$ref": "#/components/schemas/User" }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "UserResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/User" } } }
+        ]
+      },
+      "BookListEnvelope": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/Book" } } } }
+        ]
+      },
+      "BookListResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/BookListEnvelope" },
+          { "type": "object", "properties": { "pagination": { "$ref": "#/components/schemas/Pagination" } } }
+        ]
+      },
+      "BookResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/Book" } } }
+        ]
+      },
+      "GenreListResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/Genre" } } } }
+        ]
+      },
+      "GenreResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/Genre" } } }
+        ]
+      },
+      "FavoriteResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "object", "properties": { "id": { "type": "integer" }, "book_id": { "type": "integer" } } } } }
+        ]
+      },
+      "BookIdResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "object", "properties": { "book_id": { "type": "integer" } } } } }
+        ]
+      },
+      "CartItem": {
+        "type": "object",
+        "required": ["item_id", "book_id", "quantity", "title", "author", "category", "genre_id", "genre", "price", "stock", "cover_url"],
+        "properties": {
+          "item_id": { "type": "integer" },
+          "book_id": { "type": "integer" },
+          "quantity": { "type": "integer" },
+          "title": { "type": "string" },
+          "author": { "type": "string" },
+          "category": { "type": "string", "enum": ["novel", "komik"] },
+          "genre_id": { "type": "integer" },
+          "genre": { "type": "string" },
+          "price": { "type": "string" },
+          "stock": { "type": "integer" },
+          "cover_url": { "type": ["string", "null"], "format": "uri" }
+        }
+      },
+      "MerchandiseAward": {
+        "type": ["object", "null"],
+        "properties": {
+          "id": { "type": "integer" },
+          "min_quantity": { "type": "integer" },
+          "merch_name": { "type": "string" }
+        }
+      },
+      "CartResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": ["items", "total_quantity", "total_price", "merchandise"],
+                "properties": {
+                  "items": { "type": "array", "items": { "$ref": "#/components/schemas/CartItem" } },
+                  "total_quantity": { "type": "integer" },
+                  "total_price": { "type": "string" },
+                  "merchandise": { "$ref": "#/components/schemas/MerchandiseAward" }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CartItemMutationResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "object", "properties": { "item_id": { "type": "integer" }, "book_id": { "type": "integer" }, "quantity": { "type": "integer" } } } } }
+        ]
+      },
+      "ItemIdResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "object", "properties": { "item_id": { "type": "integer" } } } } }
+        ]
+      },
+      "OrderItem": {
+        "type": "object",
+        "properties": {
+          "book_id": { "type": ["integer", "null"] },
+          "book_title": { "type": "string" },
+          "price": { "type": "string" },
+          "quantity": { "type": "integer" }
+        }
+      },
+      "OrderSummary": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "total_price": { "type": "string" },
+          "merch_name": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "total_quantity": { "type": "integer" }
+        }
+      },
+      "OrderListResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/OrderSummary" } }, "pagination": { "$ref": "#/components/schemas/Pagination" } } }
+        ]
+      },
+      "OrderDetailResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "allOf": [{ "$ref": "#/components/schemas/OrderSummary" }, { "type": "object", "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/OrderItem" } } } }] } } }
+        ]
+      },
+      "CheckoutResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": ["id", "total_price", "total_quantity", "merch_name", "items"],
+                "properties": {
+                  "id": { "type": "integer" },
+                  "total_price": { "type": "string" },
+                  "total_quantity": { "type": "integer" },
+                  "merch_name": { "type": ["string", "null"] },
+                  "items": { "type": "array", "items": { "$ref": "#/components/schemas/OrderItem" } }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "MerchandiseRule": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "min_quantity": { "type": "integer" },
+          "merch_name": { "type": "string" },
+          "stock": { "type": "integer" }
+        }
+      },
+      "MerchandiseRuleListResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "array", "items": { "$ref": "#/components/schemas/MerchandiseRule" } } } }
+        ]
+      },
+      "NullDataResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "null" } } }
+        ]
+      },
+      "IdResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/SuccessEnvelope" },
+          { "type": "object", "properties": { "data": { "type": "object", "properties": { "id": { "type": "integer" } } } } }
+        ]
+      }
+    }
+  }
+}

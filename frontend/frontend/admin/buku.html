@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Buku Admin | Lembar</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="navbar" id="storefront-nav" hidden>
+        <a href="../index.html" class="logo">
+            <span class="logo-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>Lembar</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="../index.html">Beranda</a>
+            <a href="../pages/katalog.html">Katalog</a>
+            <a href="../favorit.html">Favorit <span id="favorite-count"></span></a>
+            <a href="../keranjang.html">Keranjang <span id="keranjang-count"></span></a>
+        </nav>
+
+        <div class="nav-actions">
+            <form class="nav-search" action="../pages/katalog.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    id="search-input"
+                    placeholder="Cari..."
+                    aria-label="Cari buku"
+                >
+            </form>
+            <a class="profile-button" href="../profil.html">NP Nadia</a>
+        </div>
+    </header>
+
+    <section id="admin-forbidden" hidden>
+        <main class="forbidden-wrap">
+            <div class="forbidden-card">
+                <div class="state-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                </div>
+
+                <p class="forbidden-code">403</p>
+                <p class="forbidden-label">Forbidden - Akses Ditolak</p>
+
+                <h1>Halaman Ini Khusus Admin Web Lembar</h1>
+                <p>
+                    Kamu sedang masuk dengan akun Pengguna
+                    (<span id="forbidden-email">nadia.putri@lembar.id</span>).
+                    Panel manajemen katalog hanya dapat diakses oleh akun
+                    Admin yang terdaftar.
+                </p>
+
+                <div class="forbidden-info">
+                    <strong>Batasan Hak Akses Platform Lembar:</strong>
+                    <ul>
+                        <li>Pengguna (Web &amp; Android): Beranda, Katalog, Favorit, Keranjang &amp; Profil.</li>
+                        <li>Admin (Web Only): Dashboard &amp; Kelola Katalog Buku (khusus desktop).</li>
+                        <li>Perubahan pada katalog dilakukan sebagai Admin.</li>
+                    </ul>
+                </div>
+
+                <div class="forbidden-actions">
+                    <a class="empty-primary-btn" href="../index.html">
+                        ← Kembali ke Beranda Lembar
+                    </a>
+                    <button type="button" class="empty-secondary-btn" id="forbidden-logout">
+                        Logout &amp; Masuk sebagai Admin
+                    </button>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <div id="admin-ui" hidden>
+        <header class="admin-nav">
+            <a href="../index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span>Lembar</span>
+            </a>
+            <span class="admin-pill">Admin</span>
+
+            <nav class="admin-nav-links" aria-label="Navigasi admin">
+                <a class="admin-nav-link" href="index.html">Dashboard</a>
+                <a class="admin-nav-link active" href="buku.html" aria-current="page">
+                    Katalog (<span id="admin-book-count">0</span>)
+                </a>
+                <a class="admin-nav-link" href="../index.html">Storefront ›</a>
+            </nav>
+
+            <a class="admin-add-btn" href="buku.html?mode=tambah">+ Tambah Buku</a>
+            <span class="profile-button admin-profile" id="admin-profile">AD Admin</span>
+            <button
+                type="button"
+                class="admin-logout-btn"
+                id="admin-logout"
+                aria-label="Keluar dari Admin Panel"
+            >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+            </button>
+        </header>
+
+        <main class="admin-main">
+            <div class="admin-breadcrumb-row">
+                <a href="index.html">← Kembali ke Katalog</a>
+                <span>/</span>
+                <span>Ubah Buku <strong id="admin-book-breadcrumb">#BK-005</strong></span>
+                <a class="admin-edit-link" href="buku.html">Edit Data Buku</a>
+            </div>
+
+            <div class="admin-error-banner" id="admin-error-banner" hidden>
+                <strong>Validasi Gagal - <span id="admin-error-count">0 Kolom Wajib Diperbaiki</span></strong>
+                <p>Periksa kolom yang berwarna merah di bawah sebelum menyimpan perubahan.</p>
+            </div>
+
+            <div class="admin-success-banner" id="admin-success-banner" hidden>
+                <strong>Perubahan Tersimpan (Simulasi)</strong>
+                <p>Data buku di katalog langsung berubah di semua halaman.</p>
+            </div>
+
+            <div class="admin-form-layout">
+                <form class="admin-form-card" id="admin-book-form" novalidate>
+                    <div class="auth-field">
+                        <label for="admin-title">Judul Novel *</label>
+                        <input type="text" id="admin-title" name="title" placeholder="Judul novel">
+                        <p class="field-error"></p>
+                    </div>
+
+                    <div class="admin-form-row">
+                        <div class="auth-field">
+                            <label for="admin-author">Penulis *</label>
+                            <input type="text" id="admin-author" name="author" placeholder="Nama penulis">
+                            <p class="field-error"></p>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="admin-genre">Genre Fiksi *</label>
+                            <select id="admin-genre" name="genre">
+                                <option value="Fiksi Sejarah">Fiksi Sejarah</option>
+                                <option value="Fantasi">Fantasi</option>
+                                <option value="Romansa">Romansa</option>
+                                <option value="Misteri">Misteri</option>
+                                <option value="Sci-Fi">Sci-Fi</option>
+                                <option value="Klasik">Klasik</option>
+                                <option value="Fiksi Aksi">Fiksi Aksi</option>
+                            </select>
+                            <p class="field-error"></p>
+                        </div>
+                    </div>
+
+                    <div class="admin-form-row">
+                        <div class="auth-field">
+                            <label for="admin-price">Harga (Rp) *</label>
+                            <input
+                                type="text"
+                                id="admin-price"
+                                name="price"
+                                inputmode="numeric"
+                                placeholder="0"
+                            >
+                            <p class="field-error"></p>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="admin-stock">Stok Katalog *</label>
+                            <input
+                                type="text"
+                                id="admin-stock"
+                                name="stock"
+                                inputmode="numeric"
+                                placeholder="Masukkan jumlah stok..."
+                            >
+                            <p class="field-error"></p>
+                        </div>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="admin-synopsis">Sinopsis Buku *</label>
+                        <textarea
+                            id="admin-synopsis"
+                            name="synopsis"
+                            rows="6"
+                            placeholder="Tulis sinopsis buku..."
+                        ></textarea>
+                        <p class="field-error"></p>
+                    </div>
+
+                    <div class="admin-form-actions">
+                        <a class="confirm-cancel admin-cancel-link" href="index.html">
+                            Batal
+                        </a>
+                        <button type="submit" class="auth-submit admin-save-btn">
+                            Simpan Perubahan Buku
+                        </button>
+                    </div>
+                </form>
+
+                <aside class="admin-saved-card">
+                    <h2>Data Tersimpan Saat Ini</h2>
+
+                    <div class="book-cover admin-cover" id="admin-saved-cover">
+                        <span id="admin-saved-cover-title"></span>
+                        <em class="cover-out-label" id="admin-saved-cover-out" hidden>
+                            STOK HABIS
+                        </em>
+                    </div>
+
+                    <div class="saved-row">
+                        <span>ID Buku</span>
+                        <strong id="admin-saved-id">#BK-005</strong>
+                    </div>
+                    <div class="saved-row">
+                        <span>Harga Saat Ini</span>
+                        <strong id="admin-saved-price">Rp 0</strong>
+                    </div>
+                    <div class="saved-row">
+                        <span>Stok Sebelumnya</span>
+                        <strong id="admin-saved-stock">0</strong>
+                    </div>
+
+                    <div class="admin-checklist">
+                        <strong>Checklist Validasi Form</strong>
+                        <ul id="admin-checklist"></ul>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/favorites.js"></script>
+    <script src="../js/admin-guard.js"></script>
+    <script src="../js/admin-buku.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda | Lembar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>Lembar</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html" class="active">Beranda</a>
+            <a href="pages/katalog.html">Katalog</a>
+            <a href="favorit.html">Favorit <span id="favorite-count"></span></a>
+            <a href="keranjang.html">Keranjang <span id="keranjang-count"></span></a>
+        </nav>
+
+        <div class="nav-actions">
+            <form class="nav-search" action="pages/katalog.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    id="search-input"
+                    placeholder="Cari..."
+                    aria-label="Cari buku"
+                >
+            </form>
+            <a class="profile-button" href="profil.html">Profil</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-ornament" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="hero-content">
+                <span class="hero-label">
+                    KOLEKSI NOVEL FIKSI PILIHAN
+                </span>
+                <h1>
+                    Temukan Lembar Cerita Favoritmu
+                </h1>
+
+                <p>
+                    Jelajahi ribuan novel fiksi, simpan ke Favorit, 
+                    & raih bonus Bookmark atau Tote Bag eksklusif.
+                </p>
+                <div class="hero-buttons">
+                    <a href="pages/katalog.html" class="btn-primary">
+                        Jelajahi Katalog ->
+                    </a>
+                    <button class="btn-secondary">
+                        Info Bonus Merchandise
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-bonus">
+                <div class="bonus-head">
+                    <h3>Bonus Keranjang Aktif (3 / 5 Buku)</h3>
+                    <span class="bonus-badge">Bookmark Aktif</span>
+                </div>
+
+                <div class="bonus-progress" aria-hidden="true">
+                    <span class="bonus-fill"></span>
+                </div>
+
+                <div class="bonus-labels" aria-hidden="true">
+                    <span>0 Buku</span>
+                    <span class="active">3: Bookmark</span>
+                    <span>5: Tote Bag</span>
+                </div>
+
+                <p class="bonus-text">
+                    Tambah 2 buku lagi untuk upgrade ke Canvas Tote Bag.
+                    Hanya hadiah tier tertinggi yang berlaku (tidak digabung).
+                </p>
+
+                <a href="keranjang.html">
+                    Lihat Keranjang →
+                </a>
+            </div>
+        </section>
+
+        <section class="catalog-section">
+            <div class="category-filter">
+                <button class="category active">Semua</button>
+                <button class="category">Fiksi Sejarah</button>
+                <button class="category">Fantasi</button>
+                <button class="category">Romansa</button>
+                <button class="category">Misteri</button>
+                <button class="category">Sci-Fi</button>
+                <button class="category">Klasik</button>
+            </div>
+
+            <div class="section-heading">
+                <h2>Rekomendasi Novel Pilihan</h2>
+                <a href="pages/katalog.html">
+                    Lihat Semua Katalog ->
+                </a>
+            </div>
+            <div class="book-grid" id="book-list">
+                <!-- nanti ditambah di js -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/pencarian-cepat.js"></script>
+
+</body>
+</html>

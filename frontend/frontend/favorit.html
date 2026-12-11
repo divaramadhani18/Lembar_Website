@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorit | Lembar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>Lembar</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html">Beranda</a>
+            <a href="pages/katalog.html">Katalog</a>
+            <a href="favorit.html" class="active">Favorit <span id="favorite-count"></span></a>
+            <a href="keranjang.html">Keranjang <span id="keranjang-count"></span></a>
+        </nav>
+
+        <div class="nav-actions">
+            <form class="nav-search" action="pages/katalog.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    id="search-input"
+                    placeholder="Cari..."
+                    aria-label="Cari buku"
+                >
+            </form>
+            <a class="profile-button" href="profil.html">Profil</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="favorite-head">
+            <div>
+                <div class="favorite-title-row">
+                    <h1>Daftar Novel Favorit</h1>
+                    <span class="result-count" id="favorite-total">0 Buku Disimpan</span>
+                </div>
+                <p class="favorite-subtitle">
+                    Simpan novel fiksi kesukaanmu dan pindahkan kapan saja ke Keranjang Belanja.
+                </p>
+            </div>
+
+            <span class="sync-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.65 6.35A8 8 0 1019.73 14h-2.08a6 6 0 11-1.41-6.24L13 11h7V4zM7.35 17.65A8 8 0 114.27 10h2.08a6 6 0 111.41 6.24L11 13H4z"/>
+                </svg>
+                Tersinkronisasi ke Aplikasi Android
+            </span>
+        </div>
+
+        <div class="role-info favorite-notice" id="guest-notice" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <div>
+                <strong>Mode Tamu (Simulasi)</strong>
+                <p>
+                    Favorit di halaman ini tersimpan di browser ini saja.
+                    <a href="login.html">Masuk</a> untuk tersinkronisasi dengan Aplikasi Android.
+                </p>
+            </div>
+        </div>
+
+        <div class="role-info favorite-notice" id="admin-notice" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <div>
+                <strong>Kamu Masuk sebagai Admin</strong>
+                <p>
+                    Daftar ini adalah favorit milik akunmu sendiri, sama seperti pengguna biasa.
+                    Untuk mengelola katalog dan buku, gunakan
+                    <a href="admin/index.html">Admin Panel</a>.
+                </p>
+            </div>
+        </div>
+
+        <div class="favorite-grid" id="favorite-list"></div>
+
+        <section class="empty-state" id="favorite-empty" hidden>
+            <div class="state-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+
+            <h2>Daftar Favorit Masih Kosong</h2>
+            <p>
+                Belum ada novel fiksi yang kamu tandai sebagai favorit.
+                Klik ikon hati pada buku mana saja untuk menyimpannya di sini
+                dan tersinkron otomatis ke Aplikasi Android Lembar.
+            </p>
+
+            <div class="katalog-empty-actions">
+                <a class="empty-primary-btn" href="pages/katalog.html">
+                    Jelajahi Katalog Novel →
+                </a>
+                <a class="empty-secondary-btn" href="index.html">
+                    Lihat Rekomendasi di Beranda
+                </a>
+            </div>
+        </section>
+
+        <section class="favorite-promo">
+            <div>
+                <h2>Pindahkan Novel Favorit ke Keranjang &amp; Raih Bonus Merchandise!</h2>
+                <p id="favorite-promo-text"></p>
+                <p class="promo-note">Hanya 1 hadiah per transaksi simulasi (tidak digabung).</p>
+            </div>
+
+            <a class="favorite-promo-btn" id="favorite-promo-button" href="keranjang.html">
+                Buka Keranjang (0) →
+            </a>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/favorit.js"></script>
+    <script src="js/pencarian-cepat.js"></script>
+</body>
+</html>

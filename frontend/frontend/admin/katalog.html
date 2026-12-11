@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Admin | Lembar</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="navbar" id="storefront-nav" hidden>
+        <a href="../index.html" class="logo">
+            <span class="logo-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>Lembar</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="../index.html">Beranda</a>
+            <a href="../pages/katalog.html">Katalog</a>
+            <a href="../favorit.html">Favorit <span id="favorite-count"></span></a>
+            <a href="../keranjang.html">Keranjang <span id="keranjang-count"></span></a>
+        </nav>
+
+        <div class="nav-actions">
+            <form class="nav-search" action="../pages/katalog.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    id="search-input"
+                    placeholder="Cari..."
+                    aria-label="Cari buku"
+                >
+            </form>
+            <a class="profile-button" href="../profil.html">Profil</a>
+        </div>
+    </header>
+
+    <section id="admin-forbidden" hidden>
+        <main class="forbidden-wrap">
+            <div class="forbidden-card">
+                <div class="state-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                </div>
+
+                <p class="forbidden-code">403</p>
+                <p class="forbidden-label">Forbidden - Akses Ditolak</p>
+
+                <h1>Halaman Ini Khusus Admin Web Lembar</h1>
+                <p>
+                    Kamu sedang masuk dengan akun Pengguna
+                    (<span id="forbidden-email">nadia.putri@lembar.id</span>).
+                    Panel manajemen katalog hanya dapat diakses oleh akun
+                    Admin yang terdaftar.
+                </p>
+
+                <div class="forbidden-info">
+                    <strong>Batasan Hak Akses Platform Lembar:</strong>
+                    <ul>
+                        <li>Pengguna (Web &amp; Android): Beranda, Katalog, Favorit, Keranjang &amp; Profil.</li>
+                        <li>Admin (Web Only): Dashboard &amp; Kelola Katalog Buku (khusus desktop).</li>
+                        <li>Perubahan pada katalog dilakukan sebagai Admin.</li>
+                    </ul>
+                </div>
+
+                <div class="forbidden-actions">
+                    <a class="empty-primary-btn" href="../index.html">
+                        ← Kembali ke Beranda Lembar
+                    </a>
+                    <button type="button" class="empty-secondary-btn" id="forbidden-logout">
+                        Logout &amp; Masuk sebagai Admin
+                    </button>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <div id="admin-ui" hidden>
+        <header class="admin-nav">
+            <a href="../index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span>Lembar</span>
+            </a>
+            <span class="admin-pill">Admin</span>
+
+            <nav class="admin-nav-links" aria-label="Navigasi admin">
+                <a class="admin-nav-link" href="index.html">Dashboard</a>
+                <a class="admin-nav-link active" href="katalog.html" aria-current="page">
+                    Katalog (<span id="admin-book-count">0</span>)
+                </a>
+                <a class="admin-nav-link" href="../index.html">Storefront ›</a>
+            </nav>
+
+            <a class="admin-add-btn" href="tambah-buku.html">+ Tambah Buku</a>
+            <span class="profile-button admin-profile" id="admin-profile">AD Admin</span>
+            <button
+                type="button"
+                class="admin-logout-btn"
+                id="admin-logout"
+                aria-label="Keluar dari Admin Panel"
+            >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+            </button>
+        </header>
+
+        <main class="admin-main">
+            <div class="admin-list-toolbar">
+                <label class="admin-search-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-3.8-3.8"></path>
+                    </svg>
+                    <input
+                        type="search"
+                        id="admin-search"
+                        placeholder="Cari judul novel, penulis, atau ID buku..."
+                        aria-label="Cari buku di katalog admin"
+                    >
+                </label>
+
+                <label class="filter-pill-select admin-filter-pill">
+                    Genre:
+                    <select id="admin-genre-filter" aria-label="Filter genre">
+                        <option value="all">Semua Genre</option>
+                    </select>
+                </label>
+
+                <label class="filter-pill-select admin-filter-pill">
+                    Stok:
+                    <select id="admin-stock-filter" aria-label="Filter stok">
+                        <option value="all">Semua Status</option>
+                        <option value="available">Tersedia</option>
+                        <option value="low">Menipis (≤3)</option>
+                        <option value="empty">Habis (0)</option>
+                    </select>
+                </label>
+
+                <button type="button" class="admin-reload-btn" id="admin-reload">
+                    ↻ Muat Ulang
+                </button>
+            </div>
+
+            <div class="admin-error-banner" id="admin-list-error" hidden>
+                <strong>Gagal Memuat Katalog Admin</strong>
+                <p id="admin-list-error-text">Periksa koneksi backend lalu coba muat ulang.</p>
+            </div>
+
+            <section class="admin-table-card">
+                <div class="admin-table-scroll">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Novel &amp; Penulis</th>
+                                <th scope="col">ID / ISBN</th>
+                                <th scope="col">Genre</th>
+                                <th scope="col">Harga</th>
+                                <th scope="col">Stok</th>
+                                <th scope="col">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body">
+                            <tr>
+                                <td colspan="6" class="admin-table-empty">Memuat katalog…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="catalog-foot admin-list-foot">
+                <p id="admin-list-info">Menampilkan 0 dari 0 buku</p>
+
+                <nav class="pagination" id="admin-pagination" aria-label="Halaman katalog admin"></nav>
+            </div>
+        </main>
+
+        <div class="admin-toast" id="admin-toast" hidden role="status">
+            <span class="admin-toast-icon" aria-hidden="true">✓</span>
+            <div>
+                <strong>Perubahan Tersimpan &amp; Tersinkron</strong>
+                <p>Katalog Web &amp; Android telah diperbarui otomatis.</p>
+            </div>
+        </div>
+
+        <div class="confirm-modal-overlay" id="admin-delete-modal" hidden>
+            <div class="confirm-modal admin-delete-modal" role="dialog" aria-modal="true" aria-labelledby="admin-delete-title">
+                <div class="state-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                </div>
+
+                <h2 id="admin-delete-title">Hapus Buku dari Katalog?</h2>
+                <p>Tindakan ini bersifat permanen dan tidak dapat dibatalkan.</p>
+
+                <div class="confirm-item">
+                    <span class="book-cover admin-mini-cover" id="admin-delete-cover">
+                        <span id="admin-delete-cover-title"></span>
+                    </span>
+                    <div class="confirm-item-info">
+                        <strong id="admin-delete-item-title"></strong>
+                        <p id="admin-delete-item-meta"></p>
+                    </div>
+                    <span class="katalog-stock empty" id="admin-delete-stock"></span>
+                </div>
+
+                <p class="remove-bonus-note">
+                    Penghapusan permanen data katalog. Buku langsung dihapus
+                    dari Katalog Web &amp; Aplikasi Android.
+                </p>
+                <p class="field-error" id="admin-delete-error"></p>
+
+                <div class="confirm-actions">
+                    <button type="button" class="confirm-cancel" id="admin-delete-cancel">Batal</button>
+                    <button type="button" class="confirm-danger" id="admin-delete-confirm">Ya, Hapus Permanen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/favorites.js"></script>
+    <script src="../js/admin-guard.js"></script>
+    <script src="../js/admin-katalog.js"></script>
+</body>
+</html>

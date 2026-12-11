@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Buku | Lembar</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <span class="logo-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>Lembar</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="../index.html">Beranda</a>
+            <a href="katalog.html" class="active">Katalog</a>
+            <a href="../favorit.html">Favorit <span id="favorite-count"></span></a>
+            <a href="../keranjang.html">Keranjang <span id="keranjang-count"></span></a>
+        </nav>
+
+        <div class="nav-actions">
+            <form class="nav-search" action="katalog.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    id="search-input"
+                    placeholder="Cari..."
+                    aria-label="Cari buku"
+                >
+            </form>
+            <a class="profile-button" href="../profil.html">NP Nadia</a>
+        </div>
+    </header>
+
+    <main>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <a href="katalog.html">Katalog</a>
+            <span aria-hidden="true">/</span>
+            <a href="katalog.html" id="breadcrumb-genre">Fiksi Sejarah</a>
+            <span aria-hidden="true">/</span>
+            <span class="current" id="breadcrumb-title">Laut Bercerita</span>
+        </nav>
+
+        <section class="detail-layout" id="detail-layout">
+            <div class="detail-cover-panel">
+                <div class="detail-cover-area">
+                    <div class="book-cover detail-cover" id="detail-cover">
+                        <span id="cover-title"></span>
+                        <small id="cover-author"></small>
+                    </div>
+                </div>
+
+                <div class="detail-meta" id="detail-meta"></div>
+            </div>
+
+            <div class="detail-panel">
+                <div class="detail-pills" id="detail-pills"></div>
+
+                <h1 id="detail-title"></h1>
+                <p class="detail-byline" id="detail-byline"></p>
+
+                <div class="detail-price-row">
+                    <p class="detail-price" id="detail-price"></p>
+                    <p class="price-note">Harga katalog resmi Lembar (checkout simulasi)</p>
+                </div>
+
+                <p class="bonus-note">
+                    Masuk hitungan Bonus Merchandise: ≥ 3 buku gratis Bookmark,
+                    ≥ 5 buku gratis Canvas Tote Bag (tier tertinggi).
+                </p>
+
+                <p class="detail-stock-alert" id="detail-stock-alert" hidden>
+                    Maaf, stok novel ini sedang kosong (0). Simpan ke Daftar
+                    Favorit agar mudah dicek saat Admin melakukan restok.
+                </p>
+
+                <div class="detail-actions">
+                    <div class="qty-stepper" aria-label="Jumlah buku">
+                        <button type="button" class="qty-btn" id="qty-minus" aria-label="Kurangi jumlah">−</button>
+                        <span id="qty-value">1</span>
+                        <button type="button" class="qty-btn" id="qty-plus" aria-label="Tambah jumlah">+</button>
+                    </div>
+
+                    <button type="button" class="add-cart-btn detail-add" id="add-to-cart">
+                        + Tambah ke Keranjang
+                    </button>
+
+                    <button
+                        type="button"
+                        class="detail-favorite"
+                        id="favorite-toggle"
+                        aria-pressed="false"
+                    >
+                        Simpan di Favorit
+                    </button>
+                </div>
+
+                <h2 class="detail-synopsis-title">Sinopsis Novel</h2>
+                <p class="detail-synopsis" id="detail-synopsis"></p>
+            </div>
+        </section>
+
+        <section class="empty-state" id="detail-not-found" hidden>
+            <h2>Buku tidak ditemukan</h2>
+            <p>Novel yang kamu cari belum tersedia di katalog Lembar.</p>
+            <a href="katalog.html">Kembali ke Katalog</a>
+        </section>
+
+        <section class="similar-section" id="similar-section">
+            <h2 class="similar-title" id="similar-title">Novel Serupa untuk Kamu</h2>
+            <div class="similar-grid" id="similar-list"></div>
+        </section>
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/favorites.js"></script>
+    <script src="../js/detail-buku.js"></script>
+    <script src="../js/pencarian-cepat.js"></script>
+</body>
+</html>

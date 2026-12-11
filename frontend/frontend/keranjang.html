@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang | Lembar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>Lembar</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html">Beranda</a>
+            <a href="pages/katalog.html">Katalog</a>
+            <a href="favorit.html">Favorit <span id="favorite-count"></span></a>
+            <a href="keranjang.html" class="active">Keranjang <span id="keranjang-count"></span></a>
+        </nav>
+
+        <div class="nav-actions">
+            <form class="nav-search" action="pages/katalog.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    id="search-input"
+                    placeholder="Cari..."
+                    aria-label="Cari buku"
+                >
+            </form>
+            <a class="profile-button" href="profil.html">Profil</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="favorite-head">
+            <div>
+                <h1>Keranjang Belanja</h1>
+                <p class="favorite-subtitle" id="cart-subtitle"></p>
+            </div>
+        </div>
+
+        <section id="cart-empty" hidden>
+            <div class="empty-state cart-empty-card">
+                <div class="state-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.13.12-.27.12-.42 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                </div>
+
+                <h2>Keranjang Belanjamu Masih Kosong</h2>
+                <p>
+                    Tambahkan novel fiksi pilihanmu dari Katalog atau pindahkan
+                    buku dari Daftar Favorit.
+                </p>
+
+                <p class="empty-bonus-pill">
+                    Beli ≥ 3 Buku Gratis Bookmark • Beli ≥ 5 Buku Gratis Canvas Tote Bag
+                </p>
+
+                <div class="katalog-empty-actions">
+                    <a class="empty-primary-btn" href="pages/katalog.html">
+                        Jelajahi Katalog Novel →
+                    </a>
+                    <a class="empty-secondary-btn" href="favorit.html">
+                        Lihat Daftar Favorit (<span id="empty-favorite-count">0</span>)
+                    </a>
+                </div>
+
+                <p class="katalog-empty-rec">
+                    Keranjang otomatis tersinkron antara Web Storefront &amp; Aplikasi Android di akunmu.
+                </p>
+            </div>
+
+            <h2 class="cart-rec-title">Rekomendasi Cepat untuk Mulai Belanja</h2>
+            <div class="cart-rec-grid" id="cart-recommendations"></div>
+        </section>
+
+        <div class="cart-layout" id="cart-layout">
+            <div class="cart-left">
+                <section class="cart-bonus">
+                    <div class="bonus-head">
+                        <h2 id="cart-bonus-title">Bonus Merchandise Keranjang (0 / 5 Buku)</h2>
+                        <span class="bonus-badge" id="cart-bonus-tier">Belum Ada Bonus</span>
+                    </div>
+
+                    <div class="bonus-progress" aria-hidden="true">
+                        <span class="bonus-fill" id="cart-bonus-fill"></span>
+                    </div>
+
+                    <div class="bonus-labels" aria-hidden="true">
+                        <span>0 Buku</span>
+                        <span class="active">3 Buku: Bookmark</span>
+                        <span>5 Buku: Canvas Tote Bag</span>
+                    </div>
+
+                    <p class="cart-bonus-text">
+                        <span id="cart-bonus-text"></span>
+                        <a href="favorit.html">Aturan Bonus →</a>
+                    </p>
+                </section>
+
+                <div class="cart-items" id="cart-items"></div>
+
+                <a class="cart-back-link" href="pages/katalog.html">
+                    ← Lanjut Jelajahi Katalog Novel
+                </a>
+            </div>
+
+            <div class="cart-right">
+                <section class="bonus-rules">
+                    <h2>Aturan Bonus Merchandise</h2>
+                    <p class="bonus-rules-intro">
+                        Dihitung otomatis dari total jumlah buku di keranjang.
+                    </p>
+
+                    <div class="bonus-rule" id="bonus-rule-0">
+                        <div class="bonus-rule-head">
+                            <span class="rule-badge">&lt; 3 Buku</span>
+                            <span class="rule-status" id="rule-status-0">Aktif</span>
+                        </div>
+                        <strong>Belum Ada Bonus Merchandise</strong>
+                        <p>Tambahan buku menuju minimal 3 eksemplar.</p>
+                    </div>
+
+                    <div class="bonus-rule" id="bonus-rule-1">
+                        <div class="bonus-rule-head">
+                            <span class="rule-badge">Tier 1 • 3 Buku</span>
+                            <span class="rule-status" id="rule-status-1">Belum Aktif</span>
+                        </div>
+                        <strong>Bookmark Eksklusif Lembar</strong>
+                        <p>Berlaku selama total buku minimal 3 eksemplar di keranjang.</p>
+                    </div>
+
+                    <div class="bonus-rule" id="bonus-rule-2">
+                        <div class="bonus-rule-head">
+                            <span class="rule-badge">Tier 2 • 5 Buku</span>
+                            <span class="rule-status" id="rule-status-2">Belum Aktif</span>
+                        </div>
+                        <strong>Canvas Tote Bag Lembar</strong>
+                        <p>Bonus gratis langsung di checkout simulasi!</p>
+                    </div>
+
+                    <div class="bonus-note-box">
+                        <strong>Ketentuan Hadiah (Tidak Digabung)</strong>
+                        <ol>
+                            <li>Hanya hadiah dengan tier tertinggi yang berlaku per transaksi simulasi.</li>
+                            <li>Bonus berlaku Rp 0 &amp; tercatat di riwayat.</li>
+                        </ol>
+                    </div>
+                </section>
+
+            <aside class="cart-summary">
+                <h2>Ringkasan Belanja</h2>
+
+                <div class="summary-row">
+                    <span id="summary-count-label">Total Harga (0 Buku)</span>
+                    <strong id="summary-total-price">Rp 0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Biaya Simulasi</span>
+                    <strong class="summary-free">Gratis (Rp 0)</strong>
+                </div>
+
+                <div class="summary-bonus">
+                    <div class="summary-bonus-head">
+                        <span>Bonus Merchandise Didapat:</span>
+                        <span class="bonus-badge" id="summary-bonus-pill">—</span>
+                    </div>
+                    <strong id="summary-bonus-name">Belum ada bonus</strong>
+                    <p id="summary-bonus-requirement"></p>
+                </div>
+
+                <div class="summary-total-row">
+                    <span>Total Estimasi</span>
+                    <strong id="summary-estimate">Rp 0</strong>
+                </div>
+
+                <a class="cart-checkout-btn" id="checkout-button" href="pages/checkout.html">
+                    Lanjut Checkout Simulasi →
+                </a>
+
+                <div class="summary-info">
+                    <strong>Info Checkout Simulasi</strong>
+                    <ul>
+                        <li>Tanpa payment gateway / transaksi uang asli.</li>
+                        <li>Stok buku otomatis diperbarui setelah pesanan dibuat.</li>
+                        <li>Riwayat &amp; bonus tersimpan di akunmu.</li>
+                    </ul>
+                </div>
+            </aside>
+            </div>
+        </div>
+    </main>
+
+    <div class="confirm-modal-overlay" id="remove-cart-modal" hidden>
+        <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="remove-cart-title">
+            <div class="state-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+            </div>
+
+            <h2 id="remove-cart-title">Hapus Item dari Keranjang?</h2>
+
+            <div class="confirm-item">
+                <div class="book-cover checkout-cover" id="remove-item-cover" aria-hidden="true">
+                    <span id="remove-item-cover-title"></span>
+                </div>
+                <div class="confirm-item-info">
+                    <strong id="remove-item-title"></strong>
+                    <p id="remove-item-meta"></p>
+                </div>
+            </div>
+
+            <p class="remove-bonus-note" id="remove-bonus-note" hidden></p>
+
+            <div class="confirm-actions">
+                <button type="button" class="confirm-cancel" id="remove-cancel">Batal</button>
+                <button type="button" class="confirm-danger" id="remove-confirm">Ya, Hapus Item</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/keranjang.js"></script>
+    <script src="js/pencarian-cepat.js"></script>
+</body>
+</html>

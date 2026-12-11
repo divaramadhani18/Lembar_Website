@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | Lembar</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="navbar" id="storefront-nav" hidden>
+        <a href="../index.html" class="logo">
+            <span class="logo-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>Lembar</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="../index.html">Beranda</a>
+            <a href="../pages/katalog.html">Katalog</a>
+            <a href="../favorit.html">Favorit <span id="favorite-count"></span></a>
+            <a href="../keranjang.html">Keranjang <span id="keranjang-count"></span></a>
+        </nav>
+
+        <div class="nav-actions">
+            <form class="nav-search" action="../pages/katalog.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    id="search-input"
+                    placeholder="Cari..."
+                    aria-label="Cari buku"
+                >
+            </form>
+            <a class="profile-button" href="../profil.html">Profil</a>
+        </div>
+    </header>
+
+    <section id="admin-forbidden" hidden>
+        <main class="forbidden-wrap">
+            <div class="forbidden-card">
+                <div class="state-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                </div>
+
+                <p class="forbidden-code">403</p>
+                <p class="forbidden-label">Forbidden - Akses Ditolak</p>
+
+                <h1>Halaman Ini Khusus Admin Web Lembar</h1>
+                <p>
+                    Kamu sedang masuk dengan akun Pengguna
+                    (<span id="forbidden-email">nadia.putri@lembar.id</span>).
+                    Panel manajemen katalog hanya dapat diakses oleh akun
+                    Admin yang terdaftar.
+                </p>
+
+                <div class="forbidden-info">
+                    <strong>Batasan Hak Akses Platform Lembar:</strong>
+                    <ul>
+                        <li>Pengguna (Web &amp; Android): Beranda, Katalog, Favorit, Keranjang &amp; Profil.</li>
+                        <li>Admin (Web Only): Dashboard &amp; Kelola Katalog Buku (khusus desktop).</li>
+                        <li>Perubahan pada katalog dilakukan sebagai Admin.</li>
+                    </ul>
+                </div>
+
+                <div class="forbidden-actions">
+                    <a class="empty-primary-btn" href="../index.html">
+                        ← Kembali ke Beranda Lembar
+                    </a>
+                    <button type="button" class="empty-secondary-btn" id="forbidden-logout">
+                        Logout &amp; Masuk sebagai Admin
+                    </button>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <div id="admin-ui" hidden>
+        <header class="admin-nav">
+            <a href="../index.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span>Lembar</span>
+            </a>
+            <span class="admin-pill">Admin</span>
+
+            <nav class="admin-nav-links" aria-label="Navigasi admin">
+                <a class="admin-nav-link active" href="index.html" aria-current="page">Dashboard</a>
+                <a class="admin-nav-link" href="katalog.html">
+                    Katalog (<span id="admin-book-count">0</span>)
+                </a>
+                <a class="admin-nav-link" href="../index.html">Storefront ›</a>
+            </nav>
+
+            <a class="admin-add-btn" href="tambah-buku.html">+ Tambah Buku</a>
+            <span class="profile-button admin-profile" id="admin-profile">AD Admin</span>
+            <button
+                type="button"
+                class="admin-logout-btn"
+                id="admin-logout"
+                aria-label="Keluar dari Admin Panel"
+            >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+            </button>
+        </header>
+
+        <main class="admin-main">
+            <div class="admin-page-head">
+                <div class="favorite-title-row">
+                    <h1>Dashboard Admin Katalog</h1>
+                    <span class="detail-pill stock-available">● Sistem Aktif</span>
+                </div>
+                <span class="admin-web-only">Khusus Web • Realtime</span>
+            </div>
+
+            <div class="admin-error-banner" id="dash-error" hidden>
+                <strong>Gagal Memuat Dashboard</strong>
+                <p id="dash-error-text">Periksa koneksi backend lalu muat ulang halaman.</p>
+            </div>
+
+            <section class="dash-stats" aria-label="Statistik katalog">
+                <div class="dash-stat">
+                    <p>Total Judul Buku</p>
+                    <strong id="dash-total">—</strong>
+                    <span>Tersinkron Web &amp; Android</span>
+                </div>
+                <div class="dash-stat warn">
+                    <p>Stok Menipis (≤3)</p>
+                    <strong id="dash-low">—</strong>
+                    <span>Perlu tambah stok segera</span>
+                </div>
+                <div class="dash-stat danger">
+                    <p>Stok Habis (0)</p>
+                    <strong id="dash-out">—</strong>
+                    <span>Tidak dapat dipesan</span>
+                </div>
+                <div class="dash-stat ok">
+                    <p>Pesanan Simulasi</p>
+                    <strong id="dash-orders">—</strong>
+                    <span id="dash-orders-sub">18 klaim bonus merchandise</span>
+                </div>
+            </section>
+
+            <div class="dash-grid">
+                <section class="admin-panel-card">
+                    <div class="profile-card-head">
+                        <h2>Peringatan Stok Katalog (Prioritas Restok)</h2>
+                        <a class="admin-inline-link" href="katalog.html">Buka Semua Katalog →</a>
+                    </div>
+
+                    <div class="dash-stock-list" id="dash-stock-list">
+                        <p class="orders-empty">Memuat peringatan stok…</p>
+                    </div>
+
+                    <p class="dash-foot-note">
+                        Setiap perubahan stok langsung tersinkron ke Storefront Web &amp; Aplikasi Android Lembar.
+                    </p>
+                </section>
+
+                <section class="admin-panel-card">
+                    <div class="profile-card-head">
+                        <h2>Pesanan Simulasi Terbaru</h2>
+                    </div>
+
+                    <div class="dash-orders-list" id="dash-orders-list">
+                        <p class="orders-empty">Memuat pesanan terbaru…</p>
+                    </div>
+
+                    <p class="dash-foot-note">
+                        Total transaksi tercatat di <a href="../profil.html">Riwayat Pesanan</a>.
+                    </p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/favorites.js"></script>
+    <script src="../js/admin-guard.js"></script>
+    <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

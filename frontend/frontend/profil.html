@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil | Lembar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span>Lembar</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="index.html">Beranda</a>
+            <a href="pages/katalog.html">Katalog</a>
+            <a href="favorit.html">Favorit <span id="favorite-count"></span></a>
+            <a href="keranjang.html">Keranjang <span id="keranjang-count"></span></a>
+        </nav>
+
+        <div class="nav-actions">
+            <form class="nav-search" action="pages/katalog.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    id="search-input"
+                    placeholder="Cari..."
+                    aria-label="Cari buku"
+                >
+            </form>
+            <a class="profile-button profile-button-active" href="profil.html">NP Nadia</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="profile-header">
+            <div class="profile-user">
+                <span class="profile-avatar" id="profile-avatar">NP</span>
+
+                <div>
+                    <div class="profile-name-row">
+                        <h1 id="profile-display-name">Nadia Putri</h1>
+                        <span class="detail-pill genre">Akun Pengguna</span>
+                    </div>
+
+                    <p class="profile-email">
+                        <span id="profile-display-email">nadia.putri@lembar.id</span>
+                        • Tersinkronisasi lintas Web &amp; Aplikasi Android
+                    </p>
+                    <p class="profile-session-status">Sesi aktif</p>
+                </div>
+            </div>
+
+            <div class="profile-header-right">
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <strong id="stat-favorites">0</strong>
+                        <span>Buku Favorit</span>
+                    </div>
+                    <div class="profile-stat">
+                        <strong id="stat-orders">0</strong>
+                        <span>Pesanan Selesai</span>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    class="favorite-remove profile-logout"
+                    id="logout-button"
+                >
+                    Keluar / Logout
+                </button>
+            </div>
+        </section>
+
+        <div class="profile-layout">
+            <section class="profile-card">
+                <div class="profile-card-head">
+                    <h2>Kelola Profil Pengguna</h2>
+                    <span class="sync-pill profile-saved-pill" id="profile-saved-pill" hidden>
+                        Profil Tersimpan
+                    </span>
+                </div>
+
+                <form id="profile-form" novalidate>
+                    <div class="auth-field">
+                        <label for="profile-name">Nama Lengkap</label>
+                        <input
+                            type="text"
+                            id="profile-name"
+                            name="name"
+                            placeholder="Nama lengkap kamu"
+                            autocomplete="name"
+                        >
+                        <p class="field-error"></p>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="profile-email">Alamat Email</label>
+                        <input
+                            type="email"
+                            id="profile-email"
+                            name="email"
+                            placeholder="nama@email.com"
+                            autocomplete="email"
+                        >
+                        <p class="field-error"></p>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="profile-genres">Genre Bacaan Favorit</label>
+                        <input
+                            type="text"
+                            id="profile-genres"
+                            name="genres"
+                            placeholder="Fiksi Sejarah, Fantasi"
+                        >
+                        <p class="field-error"></p>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="profile-phone">Nomor Ponsel (Opsional)</label>
+                        <input
+                            type="tel"
+                            id="profile-phone"
+                            name="phone"
+                            placeholder="08xx-xxxx-xxxx"
+                            autocomplete="tel"
+                        >
+                        <p class="field-error"></p>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        Simpan Perubahan Profil
+                    </button>
+                </form>
+
+                <p class="profile-form-note">
+                    Perubahan profil tersinkronisasi ke Web &amp; Android
+                </p>
+
+                <button
+                    type="button"
+                    class="favorite-remove reset-demo-btn"
+                    id="reset-demo-button"
+                >
+                    Reset Data Demo
+                </button>
+            </section>
+
+            <section class="profile-card">
+                <div class="profile-card-head">
+                    <h2>Riwayat Pesanan Simulasi</h2>
+                    <span class="orders-count-label" id="orders-count-title">
+                        0 Transaksi Selesai
+                    </span>
+                </div>
+
+                <div class="orders-list" id="orders-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <div class="confirm-modal-overlay" id="logout-modal" hidden>
+        <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
+            <div class="state-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+            </div>
+
+            <h2 id="logout-modal-title">Keluar dari Akun Lembar?</h2>
+            <p id="logout-confirm-text"></p>
+
+            <div class="confirm-actions">
+                <button type="button" class="confirm-cancel" id="logout-cancel">Batal</button>
+                <button type="button" class="confirm-danger" id="logout-confirm">Ya, Keluar Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/profil.js"></script>
+    <script src="js/pencarian-cepat.js"></script>
+</body>
+</html>

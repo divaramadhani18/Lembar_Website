@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk | Lembar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+    <main class="auth-page">
+        <section class="auth-brand">
+            <div class="auth-ornament" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="auth-brand-content">
+                <a href="index.html" class="logo" aria-label="Lembar - Beranda">
+                    <span class="logo-mark" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <span>Lembar</span>
+                </a>
+
+                <h1 class="auth-hero-title">
+                    Selamat datang kembali
+                    <span>di rak novel Lembar.</span>
+                </h1>
+
+                <p class="auth-hero-text">
+                    Satu halaman login Web untuk Pengguna &amp; Admin.
+                </p>
+
+                <div class="auth-card-dark login-redirect-box">
+                    <p class="reward-label">Arah Redirect Otomatis Berdasarkan Role:</p>
+
+                    <div class="login-role-row">
+                        <span class="login-role-dot user" aria-hidden="true"></span>
+                        <div>
+                            <strong>Akun Pengguna (nadia.putri@lembar.id)</strong>
+                            <p>→ Langsung masuk ke Beranda Storefront</p>
+                        </div>
+                    </div>
+
+                    <div class="login-role-row is-admin">
+                        <span class="login-role-dot admin" aria-hidden="true"></span>
+                        <div>
+                            <strong>Akun Admin Resmi (admin@lembar.id)</strong>
+                            <p>→ Otomatis diarahkan ke Panel Admin (/admin)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-main">
+            <a class="guest-link" href="pages/katalog.html">← Lanjut sebagai Tamu (Katalog)</a>
+
+            <div class="auth-card">
+                <nav class="auth-tabs" aria-label="Masuk atau daftar">
+                    <a href="login.html" class="active" aria-current="page">Masuk</a>
+                    <a href="register.html">Daftar Pengguna</a>
+                </nav>
+
+                <h1>Masuk ke Akun Lembar</h1>
+                <p class="auth-subtitle">
+                    Masukkan email dan kata sandi akun Pengguna atau Admin Web.
+                </p>
+
+                <div class="login-error-banner" id="login-error-banner" hidden>
+                    <strong>Email atau kata sandi tidak cocok.</strong>
+                    <p>Periksa kembali kredensial akunmu lalu coba masuk kembali.</p>
+                </div>
+
+                <div class="role-info">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                    <div>
+                        <strong>Otomatis Peran Pengguna</strong>
+                        <p>Peran akun ditentukan sistem saat masuk. Akun Admin hanya bisa masuk dengan akun resmi yang dikelola internal.</p>
+                    </div>
+                </div>
+
+                <form id="login-form" novalidate>
+                    <div class="auth-field">
+                        <label for="login-email">Alamat Email</label>
+                        <div class="auth-input-wrap">
+                            <input
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                placeholder="nama@email.com"
+                                autocomplete="email"
+                            >
+                            <span class="match-indicator" id="login-email-valid" aria-live="polite"></span>
+                        </div>
+                        <p class="field-error"></p>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="login-password">Kata Sandi</label>
+                        <div class="auth-input-wrap">
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                placeholder="Kata sandi kamu"
+                                autocomplete="current-password"
+                            >
+                            <button
+                                type="button"
+                                class="field-action"
+                                data-toggle-password="login-password"
+                                aria-pressed="false"
+                            >
+                                Tampilkan
+                            </button>
+                        </div>
+                        <p class="field-error"></p>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        Masuk Sekarang →
+                    </button>
+                </form>
+
+                <p class="auth-success" id="auth-success" hidden></p>
+
+                <p class="auth-switch">
+                    Belum punya akun pembaca? <a href="register.html">Daftar Pengguna Gratis</a>
+                </p>
+                <p class="auth-admin-note">
+                    Admin Web? Masuk menggunakan tab Masuk dengan akun Admin Resmi.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

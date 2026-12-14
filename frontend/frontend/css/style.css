@@ -611,19 +611,16 @@ button {
     overflow-wrap: anywhere;
 
     box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+    position: relative;
+}
 
-    .book-cover {
-        position: relative;
-    }
-
-    .book-cover img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 4px;
-    }
+.book-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
 }
 
 
@@ -5534,57 +5531,7 @@ body.auth-body {
     border-radius: 4px;
 }
 
-/* ===== Login: panel redirect role + error kredensial ===== */
-
-.login-redirect-box {
-    display: grid;
-    gap: 10px;
-}
-
-.login-redirect-box .reward-label {
-    margin-bottom: 4px;
-}
-
-.login-role-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 11px 13px;
-
-    background-color: #5e1229;
-    border: 1px solid transparent;
-    border-radius: 12px;
-}
-
-.login-role-row.is-admin {
-    background-color: #1e0d13;
-    border-color: var(--accent);
-}
-
-.login-role-dot {
-    display: none;
-}
-
-.login-role-dot.user {
-    background-color: #f3e3e7;
-}
-
-.login-role-dot.admin {
-    background-color: var(--accent);
-}
-
-.login-role-row strong {
-    display: block;
-    margin-bottom: 2px;
-
-    font-size: 12px;
-}
-
-.login-role-row p {
-    color: #ead7dc;
-    font-size: 10.5px;
-}
+/* ===== Login feedback ===== */
 
 .login-error-banner {
     margin-bottom: 14px;

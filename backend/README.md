@@ -35,6 +35,8 @@ Akun admin dibuat hanya jika `ADMIN_EMAIL` dan `ADMIN_PASSWORD` (minimal 8 karak
 Kontrak API yang bisa diimpor ke tools OpenAPI ada di [`openapi.json`](./openapi.json), dan koleksi untuk Postman ada di [`postman/LEMBAR-API.postman_collection.json`](./postman/LEMBAR-API.postman_collection.json). Ringkasan pola layanan tersedia di [API & Service Communication Contracts](../.github/modernize/assessment/engines/facts/api-service-contracts.md).
 
 - Base URL lokal untuk frontend: `http://localhost:3000/api`. Untuk health check: `http://localhost:3000/health`.
+- Base URL bersama untuk website dan aplikasi mobile: `https://lembar-api-production.up.railway.app/api`. Health check: `https://lembar-api-production.up.railway.app/health`.
+- Aplikasi mobile native memakai URL publik di atas; jangan memakai `localhost`, karena itu menunjuk ke perangkat masing-masing.
 - Setiap request dengan body memakai `Content-Type: application/json`.
 - Simpan `data.token` dari login, lalu kirim `Authorization: Bearer <token>` untuk endpoint yang memerlukan login. Logout stateless: frontend harus menghapus token sendiri.
 - Registrasi tidak mengirim `role`; server selalu membuat role `user`. Minta kredensial admin dari pemilik backend secara aman—jangan masukkan kredensial ke source frontend.
@@ -128,4 +130,4 @@ npm run test:integration
 Remove-Item Env:RUN_DB_TESTS
 ```
 
-Tes integrasi memakai database yang ditentukan di `.env` dan memerlukan data seed. Jalankan hanya pada database development/test—jangan pada database production. Untuk deployment publik, set `NODE_ENV=production`, `CLIENT_ORIGIN`, rahasia JWT yang kuat, kredensial MySQL dengan hak minimum, dan HTTPS melalui reverse proxy/platform. Database lokal serta konfigurasi Laragon belum menjadi deployment production.
+Tes integrasi memakai database yang ditentukan di `.env` dan memerlukan data seed. Jalankan hanya pada database development/test—jangan pada database production. Deployment backend production saat ini berjalan di Railway dengan database MySQL privat Railway. Database Laragon tetap untuk development. URL publik API tersedia di bagian handoff; gunakan konfigurasi environment Railway untuk rahasia dan koneksi database, jangan commit `.env`.

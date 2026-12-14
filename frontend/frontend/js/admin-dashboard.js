@@ -48,14 +48,14 @@ Promise.resolve(window.LembarAdminGuardReady).then((guard) => {
         if (book.cover_url) {
             return `
                 <span class="book-cover ${className}" style="background-color:${style.bg};color:${style.fg}">
-                    <img src="${book.cover_url}" alt="Sampul ${book.title}">
+                    <img src="${escapeHTML(book.cover_url)}" alt="Sampul ${escapeHTML(book.title)}">
                 </span>
             `;
         }
 
         return `
             <span class="book-cover ${className}" style="background-color:${style.bg};color:${style.fg}">
-                <span>${book.title}</span>
+                <span>${escapeHTML(book.title)}</span>
             </span>
         `;
     }
@@ -68,15 +68,15 @@ Promise.resolve(window.LembarAdminGuardReady).then((guard) => {
                 ${coverHTML(book, "dash-mini-cover")}
 
                 <div class="dash-stock-info">
-                    <strong>${book.title}</strong>
-                    <p>${book.author} • ${book.genre} • ${formatPrice(book.price)}</p>
+                    <strong>${escapeHTML(book.title)}</strong>
+                    <p>${escapeHTML(book.author)} • ${escapeHTML(book.genre)} • ${formatPrice(book.price)}</p>
                 </div>
 
                 <span class="detail-pill ${habis ? "stock-empty" : "editor"}">
-                    Stok: ${book.stock}
+                    Stok: ${escapeHTML(book.stock)}
                 </span>
 
-                <a class="admin-row-action ${habis ? "primary" : ""}" href="buku.html?id=${book.id}">
+                <a class="admin-row-action ${habis ? "primary" : ""}" href="buku.html?id=${encodeURIComponent(book.id)}">
                     ${habis ? "Restok" : "Ubah"}
                 </a>
             </div>
@@ -86,13 +86,13 @@ Promise.resolve(window.LembarAdminGuardReady).then((guard) => {
     function orderHTML(order) {
         const itemsSummary =
             order.items
-                .map((item) => `${item.title} (×${item.qty})`)
-                .join(", ") + ` - ${order.totalQty} Buku`;
+                .map((item) => `${escapeHTML(item.title)} (×${escapeHTML(item.qty)})`)
+                .join(", ") + ` - ${escapeHTML(order.totalQty)} Buku`;
 
         return `
             <div class="dash-order-row">
                 <div class="dash-order-head">
-                    <strong>#${order.id}</strong>
+                    <strong>#${escapeHTML(order.id)}</strong>
                     <span>${relativeTime(order.dateISO)}</span>
                 </div>
                 <p class="dash-order-items">${itemsSummary}</p>

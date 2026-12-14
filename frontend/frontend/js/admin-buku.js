@@ -160,7 +160,7 @@ Promise.resolve(window.LembarAdminGuardReady).then((guard) => {
         genreSelect.innerHTML =
             '<option value="">Pilih genre…</option>' +
             genres
-                .map((genre) => `<option value="${genre.id}">${genre.name}</option>`)
+                .map((genre) => `<option value="${escapeHTML(genre.id)}">${escapeHTML(genre.name)}</option>`)
                 .join("");
 
         return genres;

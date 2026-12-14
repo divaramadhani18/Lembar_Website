@@ -5,3 +5,4 @@ node_modules/
 /frontend/frontend/dist/
 /referensi/
 /.github/modernize/.runtime/
+/.railway/

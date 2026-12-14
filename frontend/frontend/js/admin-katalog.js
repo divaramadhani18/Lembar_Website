@@ -84,7 +84,7 @@ Promise.resolve(window.LembarAdminGuardReady).then((guard) => {
         genreFilter.innerHTML =
             '<option value="all">Semua Genre</option>' +
             genres
-                .map((genre) => `<option value="${genre}">${genre}</option>`)
+                .map((genre) => `<option value="${escapeHTML(genre)}">${escapeHTML(genre)}</option>`)
                 .join("");
 
         if (genres.includes(currentValue)) {
@@ -98,7 +98,7 @@ Promise.resolve(window.LembarAdminGuardReady).then((guard) => {
         }
 
         const stokClass = book.stock <= 3 ? "low" : "available";
-        return `<span class="katalog-stock ${stokClass}">${book.stock} Eks</span>`;
+        return `<span class="katalog-stock ${stokClass}">${escapeHTML(book.stock)} Eks</span>`;
     }
 
     function coverHTML(book) {
@@ -107,14 +107,14 @@ Promise.resolve(window.LembarAdminGuardReady).then((guard) => {
         if (book.cover_url) {
             return `
                 <span class="book-cover admin-list-cover" style="background-color:${style.bg};color:${style.fg}">
-                    <img src="${book.cover_url}" alt="Sampul ${book.title}">
+                    <img src="${escapeHTML(book.cover_url)}" alt="Sampul ${escapeHTML(book.title)}">
                 </span>
             `;
         }
 
         return `
             <span class="book-cover admin-list-cover" style="background-color:${style.bg};color:${style.fg}">
-                <span>${book.title}</span>
+                <span>${escapeHTML(book.title)}</span>
             </span>
         `;
     }
@@ -126,22 +126,22 @@ Promise.resolve(window.LembarAdminGuardReady).then((guard) => {
                     <div class="admin-book-cell">
                         ${coverHTML(book)}
                         <div>
-                            <strong>${book.title}</strong>
-                            <p>${book.author}</p>
+                            <strong>${escapeHTML(book.title)}</strong>
+                            <p>${escapeHTML(book.author)}</p>
                         </div>
                     </div>
                 </td>
-                <td>${formatBookId(book.id)}</td>
-                <td><span class="book-genre">${book.genre}</span></td>
+                <td>${escapeHTML(formatBookId(book.id))}</td>
+                <td><span class="book-genre">${escapeHTML(book.genre)}</span></td>
                 <td><strong>${formatPrice(book.price)}</strong></td>
                 <td>${stockPillHTML(book)}</td>
                 <td>
                     <div class="admin-row-actions">
-                        <a class="admin-edit-btn" href="buku.html?id=${book.id}">Ubah</a>
+                        <a class="admin-edit-btn" href="buku.html?id=${encodeURIComponent(book.id)}">Ubah</a>
                         <button
                             type="button"
                             class="admin-delete-btn"
-                            data-delete-book="${book.id}"
+                            data-delete-book="${escapeHTML(book.id)}"
                         >
                             Hapus
                         </button>

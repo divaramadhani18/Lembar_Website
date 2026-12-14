@@ -103,23 +103,23 @@ function favoriteCardHTML(book) {
                 <button
                     type="button"
                     class="favorite-btn favorite-heart active"
-                    data-remove-favorite="${book.id}"
+                    data-remove-favorite="${escapeHTML(book.id)}"
                     aria-pressed="true"
-                    aria-label="Hapus ${book.title} dari Favorit"
+                    aria-label="Hapus ${escapeHTML(book.title)} dari Favorit"
                 >♥</button>
 
                 <a
                     class="book-cover favorite-cover"
-                    href="pages/detail-buku.html?id=${book.id}"
+                    href="pages/detail-buku.html?id=${escapeHTML(book.id)}"
                     style="background-color: ${coverStyle.bg}; color: ${coverStyle.fg}"
-                    aria-label="Lihat detail ${book.title}"
+                    aria-label="Lihat detail ${escapeHTML(book.title)}"
                 >
                     ${
                         book.cover_url
-                            ? `<img src="${book.cover_url}" alt="Sampul ${book.title}">`
+                            ? `<img src="${escapeHTML(book.cover_url)}" alt="Sampul ${escapeHTML(book.title)}">`
                             : `
-                                <span>${book.title}</span>
-                                <small>${book.author}</small>
+                            <span>${escapeHTML(book.title)}</span>
+                            <small>${escapeHTML(book.author)}</small>
                             `
                     }
                 </a>
@@ -127,21 +127,21 @@ function favoriteCardHTML(book) {
 
             <div class="favorite-info">
                 <div class="favorite-labels">
-                    <span class="book-genre">${book.genre}</span>
+                    <span class="book-genre">${escapeHTML(book.genre)}</span>
                     ${stockPillHTML(book)}
                 </div>
 
                 <h3>
-                    <a href="pages/detail-buku.html?id=${book.id}">${book.title}</a>
+                    <a href="pages/detail-buku.html?id=${escapeHTML(book.id)}">${escapeHTML(book.title)}</a>
                 </h3>
-                <p class="favorite-author">${book.author}</p>
+                <p class="favorite-author">${escapeHTML(book.author)}</p>
                 <p class="favorite-price">${formatPrice(book.price)}</p>
 
                 <div class="favorite-actions">
                     <button
                         type="button"
                         class="add-cart-btn"
-                        data-move-cart="${book.id}"
+                        data-move-cart="${escapeHTML(book.id)}"
                         ${habis ? "disabled" : ""}
                     >
                         ${habis ? "Stok Sedang Habis" : "+ Pindah ke Keranjang"}
@@ -150,7 +150,7 @@ function favoriteCardHTML(book) {
                     <button
                         type="button"
                         class="favorite-remove"
-                        data-remove-favorite="${book.id}"
+                        data-remove-favorite="${escapeHTML(book.id)}"
                     >
                         Hapus
                     </button>

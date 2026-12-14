@@ -8,6 +8,7 @@
 const checkoutLayout = document.getElementById("checkout-layout");
 const checkoutEmpty = document.getElementById("checkout-empty");
 const checkoutBanner = document.getElementById("checkout-banner");
+const checkoutProfile = document.getElementById("checkout-profile");
 
 const buyerName = document.getElementById("buyer-name");
 const buyerEmail = document.getElementById("buyer-email");
@@ -93,11 +94,26 @@ function getBuyerInfo() {
     return { name: name || "Nadia Putri", email };
 }
 
+function updateCheckoutProfile(name) {
+    const nameParts = (typeof name === "string" ? name.trim() : "")
+        .split(/\s+/)
+        .filter(Boolean);
+    const firstName = nameParts[0] || "Profil";
+    const initials = nameParts
+        .slice(0, 2)
+        .map((part) => part.charAt(0).toUpperCase())
+        .join("") || "P";
+    const displayName = nameParts.join(" ") || firstName;
+
+    checkoutProfile.textContent = `${initials} ${firstName} ▾`;
+    checkoutProfile.setAttribute("aria-label", `Profil ${displayName}`);
+}
+
 // Warna cover item pesanan: pakai coverColor lama kalau ada
 // (pesanan simulasi lama), selain itu palet per-ID yang sama
 // dengan Beranda/Katalog lewat helper favorites.js.
 function coverStyleForCheckoutItem(item) {
-    if (item.coverColor) {
+    if (typeof item.coverColor === "string" && /^#[\da-f]{6}$/i.test(item.coverColor)) {
         return { bg: item.coverColor, fg: "#FFFFFF" };
     }
 
@@ -120,14 +136,14 @@ function checkoutItemHTML(item) {
             >
                 ${
                     item.cover_url
-                        ? `<img src="${item.cover_url}" alt="">`
-                        : `<span>${item.title}</span>`
+                        ? `<img src="${escapeHTML(item.cover_url)}" alt="">`
+                        : `<span>${escapeHTML(item.title)}</span>`
                 }
             </div>
 
             <div class="checkout-item-info">
-                <h3>${item.title}</h3>
-                <p>${item.author} • ${item.qty} × ${formatPrice(item.price)}</p>
+                <h3>${escapeHTML(item.title)}</h3>
+                <p>${escapeHTML(item.author)} • ${escapeHTML(item.qty)} × ${formatPrice(item.price)}</p>
             </div>
 
             <strong>${formatPrice(item.price * item.qty)}</strong>
@@ -138,6 +154,7 @@ function checkoutItemHTML(item) {
 function renderOrder(order) {
     const buyer = getBuyerInfo();
 
+    updateCheckoutProfile(buyer.name);
     buyerName.textContent = buyer.name;
     buyerEmail.textContent = buyer.email;
     buyerNote.textContent = order.bonusName
@@ -282,17 +299,17 @@ function stockProblemHTML(item) {
             >
                 ${
                     book.cover_url
-                        ? `<img src="${book.cover_url}" alt="">`
-                        : `<span>${book.title}</span>`
+                        ? `<img src="${escapeHTML(book.cover_url)}" alt="">`
+                        : `<span>${escapeHTML(book.title)}</span>`
                 }
             </div>
 
             <div class="checkout-item-info">
                 <span class="detail-pill stock-empty">
-                    Dipesan: ${qty} • Tersedia: ${book.stock}
+                    Dipesan: ${escapeHTML(qty)} • Tersedia: ${escapeHTML(book.stock)}
                 </span>
-                <h3>${book.title}</h3>
-                <p>${book.author} • ${book.genre} • ${formatPrice(book.price)} / buku</p>
+                <h3>${escapeHTML(book.title)}</h3>
+                <p>${escapeHTML(book.author)} • ${escapeHTML(book.genre)} • ${formatPrice(book.price)} / buku</p>
 
                 <div class="stock-item-actions">
                     ${
@@ -300,16 +317,16 @@ function stockProblemHTML(item) {
                             ? `<button
                                 type="button"
                                 class="add-cart-btn stock-adjust-btn"
-                                data-adjust-stock="${book.id}"
+                                data-adjust-stock="${escapeHTML(book.id)}"
                             >
-                                Sesuaikan Otomatis ke ${book.stock} Buku
+                                Sesuaikan Otomatis ke ${escapeHTML(book.stock)} Buku
                             </button>`
                             : ""
                     }
                     <button
                         type="button"
                         class="favorite-remove"
-                        data-remove-stock-item="${book.id}"
+                        data-remove-stock-item="${escapeHTML(book.id)}"
                     >
                         Hapus Item
                     </button>
@@ -337,17 +354,17 @@ function stockSafeHTML(item) {
             >
                 ${
                     book.cover_url
-                        ? `<img src="${book.cover_url}" alt="">`
-                        : `<span>${book.title}</span>`
+                        ? `<img src="${escapeHTML(book.cover_url)}" alt="">`
+                        : `<span>${escapeHTML(book.title)}</span>`
                 }
             </div>
 
             <div class="checkout-item-info">
                 <span class="detail-pill stock-available">
-                    Stok aman (tersedia ${book.stock})
+                    Stok aman (tersedia ${escapeHTML(book.stock)})
                 </span>
-                <h3>${book.title}</h3>
-                <p>${book.author} • ${qty} buku • ${formatPrice(book.price)} / buku</p>
+                <h3>${escapeHTML(book.title)}</h3>
+                <p>${escapeHTML(book.author)} • ${escapeHTML(qty)} buku • ${formatPrice(book.price)} / buku</p>
             </div>
 
             <strong class="stock-safe-total">${formatPrice(book.price * qty)}</strong>
@@ -507,4 +524,5 @@ async function muatCheckout() {
     }
 }
 
+updateCheckoutProfile(getBuyerInfo().name);
 muatCheckout();

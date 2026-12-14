@@ -18,7 +18,17 @@ REST API Express.js + MySQL untuk toko buku fiksi LEMBAR. Implementasi memakai C
 
 6. API berjalan di `http://localhost:3000`; cek `GET /health`.
 
-Seed membuat genre, 20 buku contoh orisinal, serta aturan merchandise. Buku contoh hanya ditambahkan saat tabel buku masih kosong. Akun admin dibuat hanya jika `ADMIN_EMAIL` dan `ADMIN_PASSWORD` (minimal 8 karakter) sudah diisi di `.env`; tanpa keduanya, data demo tetap di-seed dan akun admin dilewati. Simpan `.env` dengan aman dan jangan commit.
+Seed membuat genre dari `data/catalog-books.json`, 20 buku contoh, serta aturan merchandise. Buku contoh hanya ditambahkan saat tabel buku masih kosong, kecuali `SEED_RESET_BOOKS=1` disetel untuk mengganti katalog lama. Reset menghapus favorit dan isi keranjang lama; riwayat pesanan tetap tersimpan.
+
+Untuk mengganti katalog lama di lingkungan development:
+
+```powershell
+$env:SEED_RESET_BOOKS="1"
+npm run seed
+Remove-Item Env:SEED_RESET_BOOKS
+```
+
+Akun admin dibuat hanya jika `ADMIN_EMAIL` dan `ADMIN_PASSWORD` (minimal 8 karakter) sudah diisi di `.env`; tanpa keduanya, data demo tetap di-seed dan akun admin dilewati. Simpan `.env` dengan aman dan jangan commit.
 
 ## Handoff ke frontend
 

@@ -43,19 +43,23 @@ function findOrder(orders) {
 }
 
 function detailItemHTML(item) {
+    const coverColor = /^#[\da-f]{6}$/i.test(item.coverColor || "")
+        ? item.coverColor
+        : "#801B35";
+
     return `
         <div class="checkout-item">
             <div
                 class="book-cover checkout-cover"
-                style="background-color: ${item.coverColor}"
+                style="background-color: ${coverColor}"
                 aria-hidden="true"
             >
-                <span>${item.title}</span>
+                <span>${escapeHTML(item.title)}</span>
             </div>
 
             <div class="checkout-item-info">
-                <h3>${item.title}</h3>
-                <p>${item.author} • ${item.qty} buku × ${formatPrice(item.price)}</p>
+                <h3>${escapeHTML(item.title)}</h3>
+                <p>${escapeHTML(item.author)} • ${escapeHTML(item.qty)} buku × ${formatPrice(item.price)}</p>
             </div>
 
             <strong>${formatPrice(item.price * item.qty)}</strong>

@@ -1,5 +1,7 @@
 node_modules/
 .env
 *.log
+/frontend/dist/
+/frontend/frontend/dist/
 /referensi/
 /.github/modernize/.runtime/

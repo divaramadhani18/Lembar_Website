@@ -104,8 +104,8 @@ function metaChip(label, value) {
 
     return `
         <div class="meta-chip">
-            <small>${label}</small>
-            <strong>${value}</strong>
+            <small>${escapeHTML(label)}</small>
+            <strong>${escapeHTML(value)}</strong>
         </div>
     `;
 }
@@ -136,28 +136,28 @@ function similarCardHTML(book) {
         <article class="similar-card">
             <a
                 class="book-cover similar-cover"
-                href="detail-buku.html?id=${book.id}"
+                href="detail-buku.html?id=${escapeHTML(book.id)}"
                 style="background-color: ${coverStyle.bg}; color: ${coverStyle.fg}"
-                aria-label="Lihat detail ${book.title}"
+                aria-label="Lihat detail ${escapeHTML(book.title)}"
             >
                 ${
                     book.cover_url
-                        ? `<img src="${book.cover_url}" alt="Sampul ${book.title}">`
-                        : `<span>${book.title}</span>`
+                        ? `<img src="${escapeHTML(book.cover_url)}" alt="Sampul ${escapeHTML(book.title)}">`
+                        : `<span>${escapeHTML(book.title)}</span>`
                 }
             </a>
 
             <div class="similar-info">
                 <h3>
-                    <a href="detail-buku.html?id=${book.id}">${book.title}</a>
+                    <a href="detail-buku.html?id=${escapeHTML(book.id)}">${escapeHTML(book.title)}</a>
                 </h3>
-                <p class="similar-author">${book.author}</p>
+                <p class="similar-author">${escapeHTML(book.author)}</p>
                 <p class="similar-price">${formatPrice(book.price)}</p>
 
                 <button
                     type="button"
                     class="add-cart-btn similar-cart-btn"
-                    data-add-cart="${book.id}"
+                    data-add-cart="${escapeHTML(book.id)}"
                     ${habis ? "disabled" : ""}
                 >
                     ${habis ? "Stok Habis" : "+ Keranjang"}
@@ -262,10 +262,10 @@ function renderDetail(book) {
 
     const habis = book.stock === 0;
     const pills = [
-        `<span class="detail-pill genre">${book.genre}</span>`,
+        `<span class="detail-pill genre">${escapeHTML(book.genre)}</span>`,
         habis
             ? `<span class="detail-pill stock-empty">Stok Habis</span>`
-            : `<span class="detail-pill stock-available">Stok Tersedia: ${book.stock}</span>`,
+            : `<span class="detail-pill stock-available">Stok Tersedia: ${escapeHTML(book.stock)}</span>`,
     ];
 
     if (book.editorPick) {

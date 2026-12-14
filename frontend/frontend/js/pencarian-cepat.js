@@ -145,7 +145,7 @@
             <button
                 type="button"
                 class="quick-result${index === activeIndex ? " is-active" : ""}"
-                data-book-id="${book.id}"
+                data-book-id="${escapeHTML(book.id)}"
             >
                 <span
                     class="book-cover quick-result-cover"
@@ -154,14 +154,14 @@
                 >
                     ${
                         book.cover_url
-                            ? `<img src="${book.cover_url}" alt="">`
-                            : `<span>${book.title}</span>`
+                            ? `<img src="${escapeHTML(book.cover_url)}" alt="">`
+                            : `<span>${escapeHTML(book.title)}</span>`
                     }
                 </span>
 
                 <span class="quick-result-info">
-                    <strong>${book.title}</strong>
-                    <small>${book.author} • ${book.genre} • Stok ${book.stock}</small>
+                    <strong>${escapeHTML(book.title)}</strong>
+                    <small>${escapeHTML(book.author)} • ${escapeHTML(book.genre)} • Stok ${escapeHTML(book.stock)}</small>
                 </span>
 
                 <span class="quick-result-price">${formatPrice(book.price)}</span>
@@ -196,7 +196,7 @@
         const genres = [...new Set(allBooks.map((book) => book.genre).filter(Boolean))].sort();
 
         genreChipsBox.innerHTML = genres
-            .map((genre) => `<button type="button" class="category" data-genre="${genre}">${genre}</button>`)
+            .map((genre) => `<button type="button" class="category" data-genre="${escapeHTML(genre)}">${escapeHTML(genre)}</button>`)
             .join("");
     }
 

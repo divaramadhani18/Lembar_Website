@@ -60,10 +60,10 @@ async function tampilanBuku() {
                     >
                         ${
                             book.cover_url
-                                ? `<img src="${book.cover_url}" alt="Sampul ${book.title}">`
+                                ? `<img src="${escapeHTML(book.cover_url)}" alt="Sampul ${escapeHTML(book.title)}">`
                                 : `
-                                    <span>${book.title}</span>
-                                    <small>${book.author}</small>
+                                    <span>${escapeHTML(book.title)}</span>
+                                    <small>${escapeHTML(book.author)}</small>
                                 `
                         }
                     </div>
@@ -72,18 +72,18 @@ async function tampilanBuku() {
                 <div class="book-info">
                     <div class="book-labels">
                         <span class="book-genre">
-                            ${book.genre}
+                            ${escapeHTML(book.genre)}
                         </span>
 
                         <span class="book-stock">
-                            Stok: ${book.stock}
+                            Stok: ${escapeHTML(book.stock)}
                         </span>
                     </div>
 
-                    <h3>${book.title}</h3>
+                    <h3>${escapeHTML(book.title)}</h3>
 
                     <p class="book-author">
-                        ${book.author}
+                        ${escapeHTML(book.author)}
                     </p>
 
                     <p class="book-price">
@@ -93,7 +93,7 @@ async function tampilanBuku() {
                     <div class="book-actions">
                         <button
                             class="add-cart-btn"
-                            data-add-cart="${book.id}"
+                            data-add-cart="${escapeHTML(book.id)}"
                             ${Number(book.stock) === 0 ? "disabled" : ""}
                         >
                             ${Number(book.stock) === 0 ? "Stok Habis" : "+ Keranjang"}
@@ -105,13 +105,13 @@ async function tampilanBuku() {
                                     ? " active"
                                     : ""
                             }"
-                            data-favorite="${book.id}"
+                            data-favorite="${escapeHTML(book.id)}"
                             aria-pressed="${
                                 window.LembarFavorites && window.LembarFavorites.has(book.id)
                                     ? "true"
                                     : "false"
                             }"
-                            aria-label="Simpan ${book.title} ke Favorit"
+                            aria-label="Simpan ${escapeHTML(book.title)} ke Favorit"
                         >${
                             window.LembarFavorites && window.LembarFavorites.has(book.id)
                                 ? "♥"
@@ -298,7 +298,7 @@ function applyHomeCategoryFilter(label) {
             emptyMessage.style.gridColumn = "1 / -1";
             emptyMessage.innerHTML = `
                 <h2>Tidak ada novel untuk kategori ini</h2>
-                <p>Belum ada buku backend dengan genre ${label}. Coba kategori lain atau lihat semua novel.</p>
+                <p>Belum ada buku backend dengan genre ${escapeHTML(label)}. Coba kategori lain atau lihat semua novel.</p>
             `;
             listElement.appendChild(emptyMessage);
         }

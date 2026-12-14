@@ -106,7 +106,7 @@ function updateHeader(profile) {
 function orderCardHTML(order) {
     const itemsSummary =
         order.items
-            .map((item) => `${item.title} (×${item.qty})`)
+            .map((item) => `${escapeHTML(item.title)} (×${escapeHTML(item.qty)})`)
             .join(", ") + ` - ${order.totalQty} Buku`;
 
     let bonusHTML = "";
@@ -114,14 +114,14 @@ function orderCardHTML(order) {
     if (order.bonusName === "Canvas Tote Bag") {
         bonusHTML = `<span class="order-bonus tier2">Bonus: Canvas Tote Bag (Tier 2)</span>`;
     } else if (order.bonusName) {
-        bonusHTML = `<span class="order-bonus tier1">Bonus: ${order.bonusName}</span>`;
+        bonusHTML = `<span class="order-bonus tier1">Bonus: ${escapeHTML(order.bonusName)}</span>`;
     }
 
     return `
         <article class="order-card">
             <div class="order-card-head">
                 <p>
-                    <strong>#${order.id}</strong>
+                    <strong>#${escapeHTML(order.id)}</strong>
                     <span>• ${formatOrderDate(order.dateISO)}</span>
                 </p>
                 <span class="order-status-pill">Selesai (Simulasi)</span>
@@ -133,7 +133,7 @@ function orderCardHTML(order) {
 
             <div class="order-card-foot">
                 <strong>${formatPrice(order.totalPrice)}</strong>
-                <a href="pages/riwayat-pesanan.html?id=${order.id}">
+                <a href="pages/riwayat-pesanan.html?id=${encodeURIComponent(order.id)}">
                     Lihat Detail Pesanan →
                 </a>
             </div>

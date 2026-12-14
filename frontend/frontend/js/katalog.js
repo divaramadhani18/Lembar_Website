@@ -63,8 +63,8 @@ function katalogCardHTML(book) {
             <div class="katalog-main">
                 <a
                     class="katalog-cover-area"
-                    href="detail-buku.html?id=${book.id}"
-                    aria-label="Lihat detail ${book.title}"
+                    href="detail-buku.html?id=${escapeHTML(book.id)}"
+                    aria-label="Lihat detail ${escapeHTML(book.title)}"
                 >
                     <div
                         class="book-cover katalog-cover"
@@ -72,10 +72,10 @@ function katalogCardHTML(book) {
                     >
                         ${
                             book.cover_url
-                                ? `<img src="${book.cover_url}" alt="Sampul ${book.title}">`
+                                ? `<img src="${escapeHTML(book.cover_url)}" alt="Sampul ${escapeHTML(book.title)}">`
                                 : `
-                                    <span>${book.title}</span>
-                                    <small>${book.author}</small>
+                                    <span>${escapeHTML(book.title)}</span>
+                                    <small>${escapeHTML(book.author)}</small>
                                 `
                         }
                         ${habis ? '<em class="cover-out-label">Stok Habis</em>' : ""}
@@ -83,23 +83,23 @@ function katalogCardHTML(book) {
                 </a>
 
                 <div class="katalog-info">
-                    <span class="katalog-genre">${book.genre}</span>
+                    <span class="katalog-genre">${escapeHTML(book.genre)}</span>
                     <h3>
-                        <a href="detail-buku.html?id=${book.id}">${book.title}</a>
+                        <a href="detail-buku.html?id=${escapeHTML(book.id)}">${escapeHTML(book.title)}</a>
                     </h3>
-                    <p class="katalog-author">${book.author}</p>
+                    <p class="katalog-author">${escapeHTML(book.author)}</p>
                     <p class="katalog-price">Rp ${harga}</p>
                     <span class="katalog-stock ${stokClass}">${stokLabel}</span>
                 </div>
             </div>
 
-            <p class="katalog-desc">${book.description || ""}</p>
+            <p class="katalog-desc">${escapeHTML(book.description || "")}</p>
 
             <div class="katalog-actions">
                 <button
                     type="button"
                     class="add-cart-btn"
-                    data-add-cart="${book.id}"
+                    data-add-cart="${escapeHTML(book.id)}"
                     ${habis ? "disabled" : ""}
                 >
                     ${habis ? "Stok Habis" : "+ Keranjang"}
@@ -108,9 +108,9 @@ function katalogCardHTML(book) {
                 <button
                     type="button"
                     class="favorite-btn${isFavorite ? " active" : ""}"
-                    data-favorite="${book.id}"
+                    data-favorite="${escapeHTML(book.id)}"
                     aria-pressed="${isFavorite ? "true" : "false"}"
-                    aria-label="Simpan ${book.title} ke Favorit"
+                    aria-label="Simpan ${escapeHTML(book.title)} ke Favorit"
                 >${isFavorite ? "♥" : "♡"}</button>
             </div>
         </article>

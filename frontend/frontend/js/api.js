@@ -3,8 +3,22 @@
 // LEMBAR API CONFIGURATION
 // ===================================
 
-// Alamat utama backend
-const API_BASE_URL = "http://localhost:3000/api";
+// Runtime config is injected by Vite. The fallback also supports static hosting.
+const API_BASE_URL = String(
+    window.LEMBAR_CONFIG?.apiBaseUrl || "http://localhost:3000/api"
+).replace(/\/+$/, "");
+
+const HTML_ESCAPE_MAP = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+};
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (character) => HTML_ESCAPE_MAP[character]);
+}
 
 // Nama penyimpanan token dan session
 const TOKEN_KEY = "lembar:token";
@@ -99,3 +113,11 @@ function clearSession() {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(SESSION_KEY);
 }
+
+Object.assign(window, {
+    apiRequest,
+    clearSession,
+    escapeHTML,
+    getSession,
+    saveSession,
+});

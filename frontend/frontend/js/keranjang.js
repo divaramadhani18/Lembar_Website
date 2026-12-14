@@ -80,30 +80,30 @@ function cartItemHTML(item) {
         <article class="cart-item">
             <a
                 class="book-cover cart-cover"
-                href="pages/detail-buku.html?id=${book.id}"
+                href="pages/detail-buku.html?id=${escapeHTML(book.id)}"
                 style="background-color: ${coverStyle.bg}; color: ${coverStyle.fg}"
-                aria-label="Lihat detail ${book.title}"
+                aria-label="Lihat detail ${escapeHTML(book.title)}"
             >
                 ${
                     book.cover_url
-                        ? `<img src="${book.cover_url}" alt="Sampul ${book.title}">`
+                        ? `<img src="${escapeHTML(book.cover_url)}" alt="Sampul ${escapeHTML(book.title)}">`
                         : `
-                            <span>${book.title}</span>
-                            <small>${book.author}</small>
+                            <span>${escapeHTML(book.title)}</span>
+                            <small>${escapeHTML(book.author)}</small>
                         `
                 }
             </a>
 
             <div class="cart-item-info">
                 <div class="favorite-labels cart-labels">
-                    <span class="book-genre">${book.genre}</span>
+                    <span class="book-genre">${escapeHTML(book.genre)}</span>
                     ${stockPillHTML(book)}
                 </div>
 
                 <h3>
-                    <a href="pages/detail-buku.html?id=${book.id}">${book.title}</a>
+                    <a href="pages/detail-buku.html?id=${escapeHTML(book.id)}">${escapeHTML(book.title)}</a>
                 </h3>
-                <p class="favorite-author">${book.author}</p>
+                <p class="favorite-author">${escapeHTML(book.author)}</p>
                 <p class="cart-price-per">${formatPrice(book.price)} / buku</p>
             </div>
 
@@ -114,18 +114,18 @@ function cartItemHTML(item) {
                 </div>
 
                 <div class="cart-control-row">
-                    <div class="qty-pill" aria-label="Jumlah ${book.title}">
+                    <div class="qty-pill" aria-label="Jumlah ${escapeHTML(book.title)}">
                         <button
                             type="button"
-                            data-qty-minus="${book.id}"
-                            aria-label="Kurangi jumlah ${book.title}"
+                            data-qty-minus="${escapeHTML(book.id)}"
+                            aria-label="Kurangi jumlah ${escapeHTML(book.title)}"
                             ${qty <= 1 ? "disabled" : ""}
                         >−</button>
                         <span>${qty}</span>
                         <button
                             type="button"
-                            data-qty-plus="${book.id}"
-                            aria-label="Tambah jumlah ${book.title}"
+                            data-qty-plus="${escapeHTML(book.id)}"
+                            aria-label="Tambah jumlah ${escapeHTML(book.title)}"
                             ${qty >= book.stock ? "disabled" : ""}
                         >+</button>
                     </div>
@@ -133,7 +133,7 @@ function cartItemHTML(item) {
                     <button
                         type="button"
                         class="favorite-remove"
-                        data-remove-cart="${book.id}"
+                        data-remove-cart="${escapeHTML(book.id)}"
                     >
                         Hapus
                     </button>
@@ -225,28 +225,28 @@ function renderRecommendations() {
             <article class="cart-rec-card">
                 <a
                     class="book-cover cart-rec-cover"
-                    href="pages/detail-buku.html?id=${book.id}"
+                    href="pages/detail-buku.html?id=${escapeHTML(book.id)}"
                     style="background-color: ${coverStyleForBook(book).bg}; color: ${coverStyleForBook(book).fg}"
-                    aria-label="Lihat detail ${book.title}"
+                    aria-label="Lihat detail ${escapeHTML(book.title)}"
                 >
                     ${
                         book.cover_url
-                            ? `<img src="${book.cover_url}" alt="Sampul ${book.title}">`
-                            : `<span>${book.title}</span>`
+                            ? `<img src="${escapeHTML(book.cover_url)}" alt="Sampul ${escapeHTML(book.title)}">`
+                            : `<span>${escapeHTML(book.title)}</span>`
                     }
                 </a>
 
                 <div class="cart-rec-info">
                     <h3>
-                        <a href="pages/detail-buku.html?id=${book.id}">${book.title}</a>
+                        <a href="pages/detail-buku.html?id=${escapeHTML(book.id)}">${escapeHTML(book.title)}</a>
                     </h3>
-                    <p class="cart-rec-author">${book.author}</p>
+                    <p class="cart-rec-author">${escapeHTML(book.author)}</p>
                     <p class="cart-rec-price">${formatPrice(book.price)}</p>
 
                     <button
                         type="button"
                         class="add-cart-btn cart-rec-add"
-                        data-quick-add="${book.id}"
+                        data-quick-add="${escapeHTML(book.id)}"
                         ${book.stock === 0 ? "disabled" : ""}
                     >
                         ${book.stock === 0 ? "Stok Habis" : "+ Keranjang"}

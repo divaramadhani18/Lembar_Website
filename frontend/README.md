@@ -4,9 +4,10 @@ Frontend ini menggunakan HTML, CSS, dan JavaScript tanpa framework UI. Vite meny
 
 ## Persiapan
 
-1. Pastikan backend dan MySQL sudah berjalan.
+1. Pastikan backend dan MySQL lokal sudah berjalan, atau arahkan frontend ke API Railway bersama.
 2. Dari folder `frontend`, salin `.env.example` menjadi `.env`.
 3. Sesuaikan `VITE_API_BASE_URL` jika backend tidak berjalan di `http://localhost:3000/api`.
+   Untuk memakai backend bersama dari website lokal, atur nilainya menjadi `https://lembar-api-production.up.railway.app/api`.
 4. Instal dependency dan jalankan server:
 
    ```powershell
@@ -25,4 +26,4 @@ npm run build     # build ke folder dist
 npm run preview   # pratinjau build
 ```
 
-Server Vite hanya menyajikan frontend. Jalankan backend secara terpisah dari folder `backend` dengan `npm run dev`. Origin Vite `http://localhost:5173` harus diizinkan oleh konfigurasi CORS backend.
+Server Vite hanya menyajikan frontend. Jalankan backend secara terpisah dari folder `backend` dengan `npm run dev`. Origin Vite `http://localhost:5173` saat ini diizinkan oleh CORS backend; setelah frontend memiliki domain publik, tambahkan domain itu ke `CLIENT_ORIGIN` pada Railway.

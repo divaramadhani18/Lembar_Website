@@ -26,4 +26,4 @@ npm run build     # build ke folder dist
 npm run preview   # pratinjau build
 ```
 
-Server Vite hanya menyajikan frontend. Jalankan backend secara terpisah dari folder `backend` dengan `npm run dev`. Origin Vite `http://localhost:5173` saat ini diizinkan oleh CORS backend; setelah frontend memiliki domain publik, tambahkan domain itu ke `CLIENT_ORIGIN` pada Railway.
+Server Vite hanya menyajikan frontend. Jalankan backend secara terpisah dari folder `backend` dengan `npm run dev`. Origin Vite `http://localhost:5173` dan domain production `https://lembar-web-container-production.up.railway.app` diizinkan oleh CORS backend. Jika domain frontend berubah, tambahkan origin baru ke `CLIENT_ORIGIN` pada Railway.

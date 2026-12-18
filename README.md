@@ -4,7 +4,7 @@ LEMBAR adalah toko buku fiksi dengan frontend web dan backend REST API. API yang
 
 ## Deployment backend
 
-Backend production berjalan di Railway. Frontend tidak termasuk dalam deployment layanan API ini.
+Backend dan frontend production berjalan di Railway sebagai service terpisah.
 
 | Pengaturan | Nilai |
 |---|---|
@@ -40,6 +40,25 @@ Auto-deploy menggunakan integrasi GitHub bawaan Railway, bukan GitHub Actions. S
    `/api` adalah prefix endpoint, bukan endpoint mandiri.
 
 Konfigurasi rahasia dan koneksi database disimpan sebagai Railway Variables, bukan di repository. Jangan commit file `.env`, kredensial database, atau secret JWT.
+
+## Deployment frontend
+
+Website frontend tersedia publik di Railway, terpisah dari service API.
+
+| Pengaturan | Nilai |
+|---|---|
+| Service | `lembar-web-container` |
+| URL publik | `https://lembar-web-container-production.up.railway.app` |
+| Sumber deploy | Folder `frontend`, diunggah dengan Railway CLI |
+| Auto-deploy | Tidak aktif; perubahan frontend perlu diunggah ulang |
+
+Untuk deploy ulang dari root repository, gunakan Railway CLI yang sudah login dan terhubung ke project:
+
+```powershell
+railway up frontend --path-as-root --service lembar-web-container
+```
+
+Dockerfile frontend memakai `VITE_API_BASE_URL` untuk mengarah ke API production. Domain website saat ini sudah diizinkan oleh `CLIENT_ORIGIN` pada service `lembar-api`; perbarui allowlist itu jika domain frontend berubah.
 
 ## Dokumentasi dan pengembangan lokal
 
